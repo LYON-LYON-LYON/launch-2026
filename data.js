@@ -668,6 +668,10 @@ const EVENTS = [
 
   /* --- 自动同步新增（Launch Library 2.2） --- */
   {id:"il-m11-7", name:"Night Owls Never Sleep (StriX Launch 14)", s:"2026-11-27", e:"2026-11-27", t:"08:15", rk:"Electron", rkKey:"electron", pl:"Night Owls Never Sleep (StriX Launch 14)", satCount:0, site:"新西兰·玛西亚半岛·1B工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"electron-night-owls-never-sleep-strix-launch-14"},
+
+  /* --- 自动同步新增（Launch Library 2.2） --- */
+  {id:"il-m11-8", name:"USSF-380", s:"2026-11-30", e:"2026-11-30", t:"12:22", rk:"Falcon 9", rkKey:"falcon9", pl:"USSF-380", satCount:0, site:"加州范登堡·4E工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"falcon-9-block-5-ussf-380"},
+  {id:"il-m11-9", name:"Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)", s:"2026-11-29", e:"2026-11-29", t:"23:47", rk:"Falcon 9", rkKey:"falcon9", pl:"Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)", satCount:0, site:"佛州卡角·40号工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"falcon-9-block-5-cygnus-crs-2-ng-25-ss-james-jim-a"},
 ];
 
 /* 大事记 */
