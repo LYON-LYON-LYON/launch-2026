@@ -1330,3 +1330,75 @@
   - 卫星数 satCount：`4`（API 正则抓取，务必核实）
   - 运营方 opKey：`intl`，分类 cat：`other`
   - LL 状态 Success → 建议 st=`done`
+## 2026-12-01 自动同步（6 条）
+
+| LL slug | 建议名称 | 日期 | 火箭 | 发射场 | 建议 ty | 建议 opKey | 星数 | LL 状态 |
+|---|---|---|---|---|---|---|---|---|
+| `kinetica-1-tiangang-group-01` | Tiangang Group 01 | 2026-12-01 | 力箭一号（lz1） | Haiyang Oriental Spaceport | 商发 | intl | 0 | Success |
+| `nebula-1-demo-flight` | Demo Flight | 2026-12-31 | Nebula-1（未收录） | Haiyang Oriental Spaceport | 商发 | intl | 0 | TBD |
+| `long-march-10a-demo-flight` | Demo Flight | 2026-12-31 | Long March 10A（未收录） | 文昌航天发射场 | 国发 | intl | 0 | TBD |
+| `hyperbola-3-demo-flight` | Demo Flight | 2026-12-31 | Hyperbola-3（未收录） | 文昌航天发射场·2号工位 | 国外 | intl | 0 | TBD |
+| `long-march-12a-flight-2` | Flight 2 | 2026-12-31 | 长征十二号甲（cz12a） | 酒泉卫星发射中心 | 国发 | intl | 0 | TBD |
+| `gravity-2-demo-flight` | Demo Flight | 2026-12-31 | Gravity-2（未收录） | Haiyang Oriental Spaceport | 商发 | intl | 0 | TBD |
+
+### 逐条建议字段值
+
+- **Tiangang Group 01**（`kinetica-1-tiangang-group-01`）
+  - 服务商：CAS Space → 建议 ty=`商发`
+  - 建议 id：`m-m12-?`（需人工定序号）
+  - 日期 s/e：`2026-12-01` / `2026-12-01`，时刻：`09:49`
+  - 火箭 rkKey：`lz1`（力箭一号）
+  - 载荷 pl：`Tiangang Group 01`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 Success → 建议 st=`done`
+
+- **Demo Flight**（`nebula-1-demo-flight`）
+  - 服务商：Deep Blue Aerospace → 建议 ty=`商发`
+  - 建议 id：`m-m12-?`（需人工定序号）
+  - 日期 s/e：`2026-12-31` / `2026-12-31`，时刻：`—`
+  - 火箭 rkKey：`未收录，需补 glossary`（Nebula-1）
+  - 载荷 pl：`Demo Flight`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 TBD → 建议 st=`plan`
+
+- **Demo Flight**（`long-march-10a-demo-flight`）
+  - 服务商：China Aerospace Science and Technology Corporation → 建议 ty=`国发`
+  - 建议 id：`m-m12-?`（需人工定序号）
+  - 日期 s/e：`2026-12-31` / `2026-12-31`，时刻：`—`
+  - 火箭 rkKey：`未收录，需补 glossary`（Long March 10A）
+  - 载荷 pl：`Demo Flight`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 TBD → 建议 st=`plan`
+
+- **Demo Flight**（`hyperbola-3-demo-flight`）
+  - 服务商：i-Space → 建议 ty=`国外`
+  - 建议 id：`m-m12-?`（需人工定序号）
+  - 日期 s/e：`2026-12-31` / `2026-12-31`，时刻：`—`
+  - 火箭 rkKey：`未收录，需补 glossary`（Hyperbola-3）
+  - 载荷 pl：`Demo Flight`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 TBD → 建议 st=`plan`
+
+- **Flight 2**（`long-march-12a-flight-2`）
+  - 服务商：China Aerospace Science and Technology Corporation → 建议 ty=`国发`
+  - 建议 id：`m-m12-?`（需人工定序号）
+  - 日期 s/e：`2026-12-31` / `2026-12-31`，时刻：`—`
+  - 火箭 rkKey：`cz12a`（长征十二号甲）
+  - 载荷 pl：`Flight 2`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 TBD → 建议 st=`plan`
+
+- **Demo Flight**（`gravity-2-demo-flight`）
+  - 服务商：Orienspace Technology → 建议 ty=`商发`
+  - 建议 id：`m-m12-?`（需人工定序号）
+  - 日期 s/e：`2026-12-31` / `2026-12-31`，时刻：`—`
+  - 火箭 rkKey：`未收录，需补 glossary`（Gravity-2）
+  - 载荷 pl：`Demo Flight`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 TBD → 建议 st=`plan`
