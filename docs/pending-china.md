@@ -1430,3 +1430,20 @@
 | Soyuz 2.1b · 16×Rassvet-3 | LL2 net=2026-12-02T21:00Z（北京 12-03 05:00），状态仍为 TBD，无官方发射通稿 | **保持待审、不入库** |
 
 **自动同步状态**：run #180 仅把 `DATA_ASOF` 从 12-01 推到 12-02，未新增事件；本轮补上 12-02 快舟人工闭环并把基准日推进到 **12-03**。
+## 2026-12-04 自动同步（1 条）
+
+| LL slug | 建议名称 | 日期 | 火箭 | 发射场 | 建议 ty | 建议 opKey | 星数 | LL 状态 |
+|---|---|---|---|---|---|---|---|---|
+| `long-march-4b-unknown-payload` | Unknown Payload | 2026-12-10 | 长征四号乙（cz4b） | 酒泉卫星发射中心 | 国发 | intl | 0 | Go |
+
+### 逐条建议字段值
+
+- **Unknown Payload**（`long-march-4b-unknown-payload`）
+  - 服务商：China Aerospace Science and Technology Corporation → 建议 ty=`国发`
+  - 建议 id：`m-m12-?`（需人工定序号）
+  - 日期 s/e：`2026-12-10` / `2026-12-10`，时刻：`07:25`
+  - 火箭 rkKey：`cz4b`（长征四号乙）
+  - 载荷 pl：`Unknown Payload`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 Go → 建议 st=`plan`
