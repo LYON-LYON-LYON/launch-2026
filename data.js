@@ -404,7 +404,7 @@ const SITES = {
 };
 
 /* 数据基准与来源库 —— 事件 src 字段引用此表 */
-const DATA_ASOF = "2026-12-04";   // 数据整理基准日期
+const DATA_ASOF = "2026-12-05";   // 数据整理基准日期
 const SOURCES = {
   xinhua:  {label:"新华社·航天", url:"https://www.news.cn/aerospace/", note:"中国已执行任务的权威媒体报道汇编"},
   spacechina: {label:"中国航天科技集团", url:"http://www.spacechina.com/", note:"国家任务官方发布"},
@@ -679,6 +679,9 @@ const EVENTS = [
 
   /* --- 自动同步新增（Launch Library 2.2） --- */
   {id:"il-m12-1", name:"16 x Rassvet-3", s:"2026-12-03", e:"2026-12-03", t:"12:00", rk:"Soyuz-2", rkKey:"soyuz", pl:"16 x Rassvet-3", satCount:0, site:"俄罗斯·普列谢茨克", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"soyuz-21b-16-x-rassvet-3-3"},
+
+  /* --- 自动同步新增（Launch Library 2.2） --- */
+  {id:"il-m12-2", name:"CHORUS", s:"2026-12-04", e:"2026-12-04", t:"20:55", rk:"Falcon 9", rkKey:"falcon9", pl:"CHORUS ×2", satCount:2, site:"佛州卡角·40号工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"falcon-9-block-5-chorus"},
 ];
 
 /* 大事记 */
