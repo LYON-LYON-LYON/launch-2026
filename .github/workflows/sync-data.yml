@@ -54,7 +54,7 @@ jobs:
         run: node scripts/merge-data.js ${{ github.event.inputs.force_update == 'true' && '--force-update' || '' }}
 
       # 硬门禁前置：任一校验项 FAIL → validate 退出码 1 → 本 job 终止 → 绝不会走到提交/推送。
-      # 注意此时 data.js 已被 merge-data.js 改写，但那只是 runner 上的临时工作区。
+      # 注意此时 data-2026.js 已被 merge-data.js 改写，但那只是 runner 上的临时工作区。
       - name: 数据校验（硬门禁）
         run: node scripts/validate-data.js
 
@@ -69,7 +69,8 @@ jobs:
           echo "---" >> "$GITHUB_STEP_SUMMARY"
           echo "中国事件永不自动入库：本次新增待审条目见 docs/pending-china.md，需人工核实后写入 EVENTS。" >> "$GITHUB_STEP_SUMMARY"
 
-      # 只有 data.js / docs/pending-china.md 有 diff 才提交；无变更则 master 保持不动。
+      # 只有 data-2026.js / docs/pending-china.md 有 diff 才提交；无变更则 master 保持不动。
+      # 共享目录 data.js 不由本流水线改写。当前工作年是 2026。
       # 与人工推送撞车时 rebase 重试，冲突则安全放弃（绝不 force push），下次定时重跑。
       - name: 提交并自动上线（master）
         id: publish
@@ -77,7 +78,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data.js docs/pending-china.md
+          git add -- data-2026.js docs/pending-china.md
           if git diff --cached --quiet; then
             echo "本次无数据变更，master 保持不动"
             echo "changed=false" >> "$GITHUB_OUTPUT"

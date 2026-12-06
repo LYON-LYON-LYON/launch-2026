@@ -33,11 +33,24 @@
 
 const fs = require("fs");
 const path = require("path");
+const vm = require("vm");
 const g = require("./glossary.js");
 
 const ROOT = path.join(__dirname, "..");
-const DATA_FILE = path.join(ROOT, "data.js");
+const SHARED_FILE = path.join(ROOT, "data.js");
 const SYNC_DIR = path.join(ROOT, ".sync");
+
+function readAvailableYears(sharedRaw) {
+  const sandbox = {};
+  vm.createContext(sandbox);
+  vm.runInContext(sharedRaw + "\n;__y=AVAILABLE_YEARS;", sandbox, { filename: "data.js" });
+  return sandbox.__y;
+}
+
+const SHARED_RAW = fs.readFileSync(SHARED_FILE, "utf8");
+const WORK_YEAR = g.pickWorkYear(readAvailableYears(SHARED_RAW), g.bjToday());
+const YEAR_FILE = path.join(ROOT, `data-${WORK_YEAR}.js`);
+const YEAR_NAME = path.basename(YEAR_FILE);
 
 const API_BASE = "https://ll.thespacedevs.com/2.2.0/launch";
 const MAX_REQUESTS = 6;          // 单次运行硬上限（设计文档要求 ≤6）
@@ -62,14 +75,13 @@ const TIMEOUT_MS = envInt("LL_TIMEOUT_MS", 20000);
 const API_KEY = process.env.LL_API_KEY || "";
 const AUTH_SCHEME = process.env.LL_AUTH_SCHEME || "Token";
 
-/* 首次运行自动进入回填模式：data.js 里还没有任何真实 llId 字段时，窄窗口抓不到存量事件
-   注意：data.js 顶部字段说明注释里写着 "llId: [可选]"，只判断 /\bllId\s*:/ 会永远误判为
-   "已有 llId"，使宽窗口回填从未自动启用。故这里只匹配真实赋值 llId:"..." / llId:'...'。 */
+/* 首次运行自动进入回填模式：年度文件里还没有任何真实 llId 字段时，窄窗口抓不到存量事件。
+   只匹配真实赋值 llId:"..." / llId:'...'，避免字段说明注释里的 "llId: [可选]" 误判。 */
 let AUTO_BACKFILL = false;
 try {
-  AUTO_BACKFILL = !/\bllId\s*:\s*["']/.test(fs.readFileSync(DATA_FILE, "utf8"));
+  AUTO_BACKFILL = !/\bllId\s*:\s*["']/.test(fs.readFileSync(YEAR_FILE, "utf8"));
 } catch (e) {
-  AUTO_BACKFILL = false; // data.js 读不到时不臆断，按常规窗口走
+  AUTO_BACKFILL = false; // 年度文件读不到时不臆断，按常规窗口走
 }
 const BACKFILL = hasFlag("--backfill") || process.env.LL_BACKFILL === "1" || AUTO_BACKFILL;
 
@@ -224,7 +236,7 @@ async function main() {
 
   say("========== Launch Library 抓取 ==========");
   say(`模式: ${status.mode} | 认证: ${status.auth} | 回填窗口: ${BACKFILL ? `${previousWindow} 天` : `关（${previousWindow} 天）`}`);
-  if (AUTO_BACKFILL) say("提示: data.js 中未发现 llId，已自动启用宽窗口回填（首次运行）");
+  if (AUTO_BACKFILL) say(`提示: ${YEAR_NAME} 中未发现 llId，已自动启用宽窗口回填（首次运行）`);
 
   let previous = { count: 0, results: [] };
   let upcoming = { count: 0, results: [] };

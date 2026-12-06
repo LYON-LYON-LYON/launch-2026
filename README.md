@@ -15,16 +15,17 @@
 ```
 index.html                                主页面（Pages 入口，规范名）
 2026年中国航天发射年度总览.html             3 行跳转存根（保留本地双击旧入口）
-data.js                                   数据层（EVENTS/ROCKETS/OPERATORS/VENDORS/MILESTONES…）
+data.js                                   共享目录（ROCKETS/OPERATORS/VENDORS/CATS/SOURCES…，AVAILABLE_YEARS）
+data-2026.js                              2026 年度数据（YEAR/DATA_ASOF/EVENTS/MILESTONES）
 docs/                                     文档（PRD、设计方案、数据字典、运维手册）
 scripts/                                  维护脚本（仅 Node 本地/CI 运行，不被浏览器加载）
-  validate-data.js                        数据校验硬门禁（改动 data.js 后必跑）
+  validate-data.js                        数据校验硬门禁（改动数据后必跑）
 .github/workflows/                        CI 流水线（数据自动同步，见 v8 设计方案 T3）
 ```
 
 ## 数据维护流程
 
-1. 修改 `data.js`（新增事件 / 更新状态 / 回填计划）
+1. 改年度事件请编辑 `data-2026.js`（新增事件 / 更新状态 / 回填计划）；厂家与枚举表在 `data.js`
 2. 运行校验（需 Node 18+，零依赖）：
 
    ```
@@ -32,7 +33,7 @@ scripts/                                  维护脚本（仅 Node 本地/CI 运�
    ```
 
 3. 校验 **ALL PASS** 才允许提交；报告落盘 `validate-report.txt`（已 gitignore）
-4. push 到 main → Pages 自动重新发布
+4. push 到 master → Pages 自动重新发布
 
 ## 字段规范
 
