@@ -682,6 +682,9 @@ const EVENTS = [
 
   /* --- 自动同步新增（Launch Library 2.2） --- */
   {id:"il-m12-2", name:"CHORUS", s:"2026-12-04", e:"2026-12-04", t:"20:55", rk:"Falcon 9", rkKey:"falcon9", pl:"CHORUS ×2", satCount:2, site:"佛州卡角·40号工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"falcon-9-block-5-chorus"},
+
+  /* --- 自动同步新增（Launch Library 2.2） --- */
+  {id:"il-m12-3", name:"NROL-132", s:"2026-12-06", e:"2026-12-06", t:"05:00", rk:"Falcon 9", rkKey:"falcon9", pl:"NROL-132", satCount:0, site:"加州范登堡·4E工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"falcon-9-block-5-nrol-132"},
 ];
 
 /* 大事记 */
