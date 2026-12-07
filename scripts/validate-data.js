@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * validate-data.js — data.js 数据校验器（零依赖，node 18+）
+ * validate-data.js — 数据校验器（零依赖，node 18+）
  * 用法：node scripts/validate-data.js
+ * 读取 data.js（共享目录）与 AVAILABLE_YEARS 中每个 data-YYYY.js（年度事件）。
  * 规则：任何一项 FAIL → 整体 FAIL、exit 1（硬门禁）
  * 校验项：
  *   R1  ROCKETS / OPERATORS 重复 key（原始文本正则提取——防 JS 静默覆盖，最关键）
@@ -27,7 +28,8 @@ const vm = require("vm");
 // lock 合法值取自流水线词典，避免两处各写一份常量而漂移
 const GLOSSARY = require("./glossary.js");
 
-const DATA_FILE = path.join(__dirname, "..", "data.js");
+const ROOT = path.join(__dirname, "..");
+const SHARED_FILE = path.join(ROOT, "data.js");
 const results = [];
 let failCount = 0;
 /** R13 待清理清单（warning 级，报告末尾单独列出） */
@@ -81,38 +83,107 @@ function extractDuplicateKeys(raw, tableName) {
 }
 
 /* ---------- 主流程 ---------- */
-const raw = fs.readFileSync(DATA_FILE, "utf8");
+function readAvailableYears(sharedRaw) {
+  const sandbox = {};
+  vm.createContext(sandbox);
+  vm.runInContext(sharedRaw + "\n;__y=AVAILABLE_YEARS;", sandbox, { filename: "data.js" });
+  const years = sandbox.__y;
+  if (!Array.isArray(years) || years.length === 0) throw new Error("AVAILABLE_YEARS 缺失或为空");
+  for (const y of years) {
+    if (!Number.isInteger(y)) throw new Error(`AVAILABLE_YEARS 含非整数: ${JSON.stringify(y)}`);
+  }
+  return years;
+}
 
-// R1
+function loadCombined(sharedRaw, yearRaw, yearFileName) {
+  const sandbox = {};
+  vm.createContext(sandbox);
+  vm.runInContext(
+    sharedRaw + "\n" + yearRaw +
+      "\n;__export={EVENTS,ROCKETS,OPERATORS,VENDORS,CATS,SITES,MILESTONES,SOURCES,DATA_ASOF,ST_ICON,ST_TXT,YEAR,AVAILABLE_YEARS};",
+    sandbox,
+    { filename: yearFileName }
+  );
+  return sandbox.__export;
+}
+
+function failEarly(lines) {
+  console.log(lines.join("\n"));
+  process.exit(1);
+}
+
+const sharedRaw = fs.readFileSync(SHARED_FILE, "utf8");
+
+// R1 只扫共享目录（ROCKETS / OPERATORS 不在年度文件里）
 for (const t of ["ROCKETS", "OPERATORS"]) {
-  const r = extractDuplicateKeys(raw, t);
+  const r = extractDuplicateKeys(sharedRaw, t);
   if (r.missing) record(`R1-${t}`, false, `未找到 const ${t} 表定义`);
   else record(`R1-${t}`, r.dups.length === 0,
     r.dups.length === 0 ? `${r.total} 个 key 无重复` : `重复 key: ${r.dups.join(", ")}（JS 静默覆盖，后定义会覆盖前者）`);
 }
 
-// 沙箱加载 data.js 取运行时对象（加载或导出报错均记 FAIL 后优雅退出）
-let sandbox, __export;
+let years;
 try {
-  sandbox = {};
-  vm.createContext(sandbox);
-  vm.runInContext(raw + "\n;__export={EVENTS,ROCKETS,OPERATORS,VENDORS,CATS,SITES,MILESTONES,SOURCES,DATA_ASOF,ST_ICON,ST_TXT};", sandbox, { filename: "data.js" });
-  __export = sandbox.__export;
-  if (!__export || !Array.isArray(__export.EVENTS)) throw new Error("__export 缺失或 EVENTS 非数组（表定义可能被破坏）");
+  years = readAvailableYears(sharedRaw);
+  record("R0-years", true, `AVAILABLE_YEARS=${JSON.stringify(years)}`);
 } catch (e) {
-  record("R0-load", false, `data.js 加载失败: ${e.message}`);
-  console.log([
-    "========== data.js 校验报告 ==========",
+  record("R0-years", false, e.message);
+  failEarly([
+    "========== 数据校验报告 ==========",
     ...results.map(r => `${r.pass ? "[PASS]" : "[FAIL]"} ${r.id}  ${r.detail}`),
     "--------------------------------------",
     `结论: FAIL（${failCount} 项不通过，禁止提交）✘`,
-  ].join("\n"));
-  process.exit(1);
+  ]);
 }
-const { EVENTS, ROCKETS, OPERATORS, CATS, MILESTONES, SOURCES, DATA_ASOF } = __export;
 
-// DATA_ASOF 格式
-record("R0-asof", /^\d{4}-\d{2}-\d{2}$/.test(DATA_ASOF || ""), `DATA_ASOF="${DATA_ASOF}"`);
+// 沙箱加载共享目录 + 每个年度文件（加载或导出报错均记 FAIL 后优雅退出）
+const loaded = [];
+for (const year of years) {
+  const yearName = `data-${year}.js`;
+  const yearPath = path.join(ROOT, yearName);
+  let yearRaw;
+  try {
+    yearRaw = fs.readFileSync(yearPath, "utf8");
+  } catch (e) {
+    record("R0-load", false, `${yearName} 读取失败: ${e.message}`);
+    failEarly([
+      "========== 数据校验报告 ==========",
+      ...results.map(r => `${r.pass ? "[PASS]" : "[FAIL]"} ${r.id}  ${r.detail}`),
+      "--------------------------------------",
+      `结论: FAIL（${failCount} 项不通过，禁止提交）✘`,
+    ]);
+  }
+  try {
+    const exp = loadCombined(sharedRaw, yearRaw, yearName);
+    if (!exp || !Array.isArray(exp.EVENTS)) throw new Error("__export 缺失或 EVENTS 非数组（表定义可能被破坏）");
+    if (exp.YEAR !== year) throw new Error(`YEAR=${JSON.stringify(exp.YEAR)} 与文件名 ${yearName} 不一致`);
+    loaded.push({ year, yearName, exp });
+  } catch (e) {
+    record("R0-load", false, `${yearName} 加载失败: ${e.message}`);
+    failEarly([
+      "========== 数据校验报告 ==========",
+      ...results.map(r => `${r.pass ? "[PASS]" : "[FAIL]"} ${r.id}  ${r.detail}`),
+      "--------------------------------------",
+      `结论: FAIL（${failCount} 项不通过，禁止提交）✘`,
+    ]);
+  }
+}
+
+// 当前只有一个工作年。多年份时逐份校验，规则 id 带年份前缀以免报告串行。
+const multi = loaded.length > 1;
+const bundles = loaded.map(({ year, yearName, exp }) => ({
+  tag: multi ? `${year} ` : "",
+  yearName,
+  ...exp,
+}));
+const summaries = [];
+
+for (const bundle of bundles) {
+const { EVENTS, ROCKETS, OPERATORS, CATS, MILESTONES, SOURCES, DATA_ASOF, YEAR } = bundle;
+const id = (rule) => `${bundle.tag}${rule}`;
+
+// DATA_ASOF / YEAR
+record(id("R0-asof"), /^\d{4}-\d{2}-\d{2}$/.test(DATA_ASOF || ""), `${bundle.yearName} DATA_ASOF="${DATA_ASOF}" YEAR=${YEAR}`);
 
 // R2 id 唯一
 {
@@ -121,7 +192,7 @@ record("R0-asof", /^\d{4}-\d{2}-\d{2}$/.test(DATA_ASOF || ""), `DATA_ASOF="${DAT
     if (seen.has(ev.id)) { if (!dups.includes(ev.id)) dups.push(ev.id); }
     else seen.set(ev.id, true);
   }
-  record("R2", dups.length === 0, dups.length === 0 ? `${EVENTS.length} 条事件 id 全部唯一` : `重复 id: ${dups.join(", ")}`);
+  record(id("R2"), dups.length === 0, dups.length === 0 ? `${EVENTS.length} 条事件 id 全部唯一` : `重复 id: ${dups.join(", ")}`);
 }
 
 // R3/R4/R5/R6/R7/R8/R9/R10 逐事件
@@ -148,7 +219,7 @@ record("R0-asof", /^\d{4}-\d{2}-\d{2}$/.test(DATA_ASOF || ""), `DATA_ASOF="${DAT
   }
   const labels = { r3: "R3 rkKey∈ROCKETS", r4: "R4 opKey∈OPERATORS", r5: "R5 cat∈CATS", r6: "R6 ty 三轨", r7: "R7 st 四态", r8: "R8 done/fail 必须有 src∈SOURCES", r9: "R9 日期格式", r10: "R10 tbd 必须有 month" };
   for (const k of Object.keys(errs)) {
-    record(labels[k], errs[k].length === 0, errs[k].length === 0 ? "通过" : errs[k].slice(0, 8).join("；") + (errs[k].length > 8 ? ` 等 ${errs[k].length} 处` : ""));
+    record(id(labels[k]), errs[k].length === 0, errs[k].length === 0 ? "通过" : errs[k].slice(0, 8).join("；") + (errs[k].length > 8 ? ` 等 ${errs[k].length} 处` : ""));
   }
 }
 
@@ -156,7 +227,7 @@ record("R0-asof", /^\d{4}-\d{2}-\d{2}$/.test(DATA_ASOF || ""), `DATA_ASOF="${DAT
 {
   const dateRe = /^\d{4}-\d{2}-\d{2}$/;
   const bad = MILESTONES.filter(mi => !dateRe.test(mi.d)).map(mi => `${mi.t}(${mi.d})`);
-  record("R11", bad.length === 0, bad.length === 0 ? `${MILESTONES.length} 条大事记日期合法` : `日期非法: ${bad.join(", ")}`);
+  record(id("R11"), bad.length === 0, bad.length === 0 ? `${MILESTONES.length} 条大事记日期合法` : `日期非法: ${bad.join(", ")}`);
 }
 
 // R12 OPERATORS 在轨基准字段（B5 派生计算）：inOrbitBase 非负数、inOrbitBaseDate 合法日期、二者成对出现
@@ -176,7 +247,7 @@ record("R0-asof", /^\d{4}-\d{2}-\d{2}$/.test(DATA_ASOF || ""), `DATA_ASOF="${DAT
     if (hasBase !== hasDate)
       errs.push(`${k}: inOrbitBase 与 inOrbitBaseDate 必须成对出现`);
   }
-  record("R12", errs.length === 0, errs.length === 0 ? `${baseCount} 家可计数运营方基准字段合法（成对/非负数/日期合法）` : errs.join("；"));
+  record(id("R12"), errs.length === 0, errs.length === 0 ? `${baseCount} 家可计数运营方基准字段合法（成对/非负数/日期合法）` : errs.join("；"));
 }
 
 // R13 过期计划检查（warning 级，不阻塞）：st=plan 且 e < DATA_ASOF 的事件（窗口已过应回填状态，参照 qf30→delay 先例）
@@ -188,11 +259,11 @@ record("R0-asof", /^\d{4}-\d{2}-\d{2}$/.test(DATA_ASOF || ""), `DATA_ASOF="${DAT
     .filter(ev => ev.st === "plan" && ev.e && ev.e < DATA_ASOF)
     .map(ev => ({ id: ev.id, name: ev.name, e: ev.e }));
   if (stalePlanList.length === 0) {
-    record("R13", true, "无过期计划事件");
+    record(id("R13"), true, "无过期计划事件");
   } else {
     // pass 保持 true → 不进 failCount；用 warn 标记让报告打 [WARN] 前缀以示区别
     results.push({
-      id: "R13", pass: true, warn: true,
+      id: id("R13"), pass: true, warn: true,
       detail: `过期计划事件 ${stalePlanList.length} 条（不阻塞，详见报告末尾待清理清单）：` +
         stalePlanList.map(s => `${s.id}(窗口末日 ${s.e})`).join("；"),
     });
@@ -211,7 +282,7 @@ record("R0-asof", /^\d{4}-\d{2}-\d{2}$/.test(DATA_ASOF || ""), `DATA_ASOF="${DAT
     if (seen.has(ev.llId)) errs.push(`llId="${ev.llId}" 被 ${seen.get(ev.llId)} 与 ${ev.id} 同时占用`);
     else seen.set(ev.llId, ev.id);
   }
-  record("R14", errs.length === 0,
+  record(id("R14"), errs.length === 0,
     errs.length === 0 ? `${n} 条事件带 llId，无重复` : errs.slice(0, 8).join("；"));
 }
 
@@ -230,29 +301,39 @@ record("R0-asof", /^\d{4}-\d{2}-\d{2}$/.test(DATA_ASOF || ""), `DATA_ASOF="${DAT
       }
     }
   }
-  record("R15", errs.length === 0,
+  record(id("R15"), errs.length === 0,
     errs.length === 0 ? `${n} 条事件声明 lock，字段均在合法集合内` : errs.slice(0, 8).join("；"));
+}
+
+  summaries.push({
+    yearName: bundle.yearName,
+    events: EVENTS,
+    dataAsof: DATA_ASOF,
+    stale: stalePlanList.slice(),
+  });
 }
 
 // src 分布统计（信息项，不计 PASS/FAIL）
 function makeReport() {
-  const dist = {};
-  for (const ev of EVENTS) dist[ev.src || "(空)"] = (dist[ev.src || "(空)"] || 0) + 1;
-  const distStr = Object.entries(dist).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k}=${n}`).join("  ");
   const lines = [];
-  lines.push("========== data.js 校验报告 ==========");
+  const names = summaries.map(s => s.yearName).join(" + ");
+  lines.push(`========== 数据校验报告（data.js + ${names}） ==========`);
   for (const r of results) {
-    const tag = r.pass ? "[PASS]" : (r.warn ? "[WARN]" : "[FAIL]");
+    const tag = r.warn ? "[WARN]" : (r.pass ? "[PASS]" : "[FAIL]");
     lines.push(`${tag} ${r.id}  ${r.detail}`);
   }
   lines.push("--------------------------------------");
-  lines.push(`事件总数: ${EVENTS.length}  |  src 分布: ${distStr}`);
-  // R13 待清理清单：warning 级，不阻塞，但必须在报告末尾显眼列出
-  if (stalePlanList.length > 0) {
-    lines.push("");
-    lines.push(`【待清理清单 · 不阻塞】过期计划事件 ${stalePlanList.length} 条（R13 / warning 级）：`);
-    for (const s of stalePlanList) {
-      lines.push(`  · ${s.id} · ${s.name} · 窗口末日 ${s.e} < DATA_ASOF ${DATA_ASOF} —— 应人工回填为 done/fail/delay`);
+  for (const s of summaries) {
+    const dist = {};
+    for (const ev of s.events) dist[ev.src || "(空)"] = (dist[ev.src || "(空)"] || 0) + 1;
+    const distStr = Object.entries(dist).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k}=${n}`).join("  ");
+    lines.push(`${s.yearName} 事件总数: ${s.events.length}  |  src 分布: ${distStr}`);
+    if (s.stale.length > 0) {
+      lines.push("");
+      lines.push(`【待清理清单 · 不阻塞】${s.yearName} 过期计划事件 ${s.stale.length} 条（R13 / warning 级）：`);
+      for (const item of s.stale) {
+        lines.push(`  · ${item.id} · ${item.name} · 窗口末日 ${item.e} < DATA_ASOF ${s.dataAsof} —— 应人工回填为 done/fail/delay`);
+      }
     }
   }
   lines.push(failCount === 0 ? "结论: ALL PASS ✔" : `结论: FAIL（${failCount} 项不通过，禁止提交）✘`);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026年中国航天发射年度总览</title>
+<title>全球航天发射年度总览</title>
 <style>
   :root{
     --bg:#e9eff8; --panel:#ffffff; --panel2:#eef3fc;
@@ -505,7 +505,7 @@
 <div class="wrap">
 
   <header>
-    <h1><span class="year">2026年</span>全球航天发射年度总览</h1>
+    <h1><span class="year" id="pageYear">2026年</span>全球航天发射年度总览</h1>
     <p id="headerSub">中国 · 国发与商发｜国际 · SpaceX 星链 / 亚马逊 Kuiper / OneWeb · 卫星入轨统计 · 火箭/运营方专属页 · 数据截至 <span id="asofDate">—</span></p>
   </header>
 
@@ -515,7 +515,7 @@
   <div id="yearView" style="display:none">
     <div class="navrow">
       <button class="navbtn" onclick="showHome()">🏠 当月一览</button>
-      <span class="nt">2026 · 全年发射全貌</span>
+      <span class="nt" id="yearGlance">2026 · 全年发射全貌</span>
     </div>
     <div class="side-card">
       <div class="sc-sub">12 个月一览 · 发射日红点 · 今日高亮 · 点击任一月份进入当月日历</div>
@@ -635,12 +635,13 @@
   <footer>
     数据截至 <b id="asofDate2">—</b> · 来源见各任务详情 · <a href="https://launchlibrary.net/" target="_blank" style="color:var(--blue)">Launch Library</a>（阶段3接入自动同步）<br>
     注：国发 = 国家发射任务（长征系列国家任务等）；商发 = 商业发射任务。带窗口的任务合并显示为横跨窗口区间的日程条；「待定」任务不入日历格，仅在详情列表展示。<br>
-    卫星入轨统计口径：仅计入<b>实际成功入轨</b>的卫星数量（失败/推迟任务计0）。10-12月中国任务为计划预告占位；9-12月国际任务为基于公开计划整理的预估批次，具体以各发射方官方公告为准。<br>
+    卫星入轨统计口径：仅计入<b>实际成功入轨</b>的卫星数量（失败/推迟任务计0）。10–12 月仍有部分中国任务与少量国际批次为计划或待定占位，不是已执行实绩；已完成条目以各任务详情中的来源为准。<br>
     点击事件卡片中的「火箭」或「运营方」字段可跳转至对应专属统计页；点击顶部厂家入口可直接进入对应主页。
   </footer>
 </div>
 
 <script src="data.js"></script>
+<script src="data-2026.js"></script>
 <script>
 const MONTHS = [1,2,3,4,5,6,7,8,9,10,11,12];
 const activeCats = new Set(Object.keys(CATS));
@@ -652,13 +653,20 @@ let statusFilter = "all"; // all | done | fail | delay | plan
 let curView = "home", curMonth = 8, selected = null;
 let detailReturnView = "home";
 
-/* 国际分类集合（扩展支持"国外"） */
-const INTL_CATS = new Set(["spacex","amazon","oneweb"]);
-const isIntl = e => INTL_CATS.has(e.cat);
+/* 地区筛选与数据字段 ty 对齐：国外 = 国际，国发/商发 = 中国。不再用 cat 白名单。 */
+const isIntl = e => e.ty === "国外";
 const regionMatch = e => regionFilter==="all" || (regionFilter==="cn" && !isIntl(e)) || (regionFilter==="intl" && isIntl(e));
 
-/* 判断厂家是否为国际（用于颜色与分组）——火箭厂家 vk + 国际运营方 vk（spacex-starlink/amazon-kuiper/oneweb） */
-const isIntlVendor = vk => ["spacex","ula","arianespace","roscosmos","jaxa","isro","rocketlab","abl","spacex-starlink","amazon-kuiper","oneweb"].includes(vk);
+/* 厂家是否国际：看 VENDORS.*.type，不用厂家 key 白名单。
+   中国火箭 type 只有「国家队」「民营」；中国运营方 type 见下表。其余 type 视为国际。 */
+const CN_VENDOR_TYPES = new Set([
+  "国家队","民营",
+  "国网星座","千帆星座","手机直连","物联网","遥感+通信","导航增强","空间站","深空"
+]);
+const isIntlVendor = vk => {
+  const v = (VENDORS.rocket && VENDORS.rocket[vk]) || (VENDORS.operator && VENDORS.operator[vk]);
+  return !!(v && v.type && !CN_VENDOR_TYPES.has(v.type));
+};
 
 /* B5 派生计算：运营方当前在轨数 = inOrbitBase + Σ(opKey 匹配且 st=done 且 s>基准日 事件的 satCount)
    返回展示文案；无基准数据的运营方回退旧 inOrbit 静态串或 "—" */
@@ -825,8 +833,8 @@ function renderHome(){
   renderTagStats();
   renderMilestones();
   $("#homeExtra").innerHTML =
-    `补充说明：10-12月中国任务为计划预告占位，实际以官方公告为准；8月顺延任务（千帆极轨30组·引力一号、力箭一号首次海上发射）官方未公布新日期；嫦娥七号已确认推迟至2027年。<br>`+
-    `国际数据说明：SpaceX 星链数据按公开批次整理（每批22-23颗·每月4次），9-12月为基于节奏的预估；亚马逊 Kuiper 按 Atlas V/Vulcan 27星/次整理；OneWeb 2026年补网+Gen2验证。具体以各发射方官方公告为准。<br>`+
+    `补充说明：10–12 月仍有部分任务为计划或待定占位（不是已执行实绩），以官方公告为准。嫦娥七号 ${YEAR} 年窗口已取消，预计 2027 年发射。力箭一号首次海上发射已于 ${YEAR}-12-01 完成。<br>`+
+    `国际数据说明：9 月以来已执行的星链、Kuiper 等批次按 Launch Library 与官方来源回填；仍为计划的条目（含部分 12 月星链/Kuiper 与 OneWeb 待排期）不是实绩。<br>`+
     `当前口径（${regionFilter==="all"?"全球":regionFilter==="cn"?"仅中国":"仅国际"}）：累计 ${visibleEvents().length} 项任务，成功入轨卫星 ${visibleEvents().filter(e=>e.st==="done").reduce((s,e)=>s+(e.satCount||0),0)} 颗。`;
 }
 
@@ -990,15 +998,15 @@ function showHome(){
 function showMonth(m){
   curView="month"; curMonth=m; selected=null;
   $("#homeView").style.display="none"; $("#monthView").style.display=""; $("#detailView").style.display="none"; $("#yearView").style.display="none";
-  $("#mTitle").textContent=`${MNAME[m]} · 2026`;
-  $("#calMonth").innerHTML=`${MNAME[m]} <small>2026 · 跨天任务以横条显示 · 点击日程条查看详情</small>`;
+  $("#mTitle").textContent=`${MNAME[m]} · ${YEAR}`;
+  $("#calMonth").innerHTML=`${MNAME[m]} <small>${YEAR} · 跨天任务以横条显示 · 点击日程条查看详情</small>`;
   $("#prevM").disabled=(m===1); $("#nextM").disabled=(m===12);
   renderTabs(); renderFilters(); renderCalendar(); renderPanel();
 }
 function shiftMonth(d){ const m=curMonth+d; if(m>=1&&m<=12) showMonth(m); }
 function showToday(){
   const t=todayStr();
-  if(!t){ showMonth(currentRealMonth()); return; }   // 非 2026 年份：退化为跳当前真实月份，保证按钮永远有可见响应
+  if(!t){ showMonth(currentRealMonth()); return; }   // 今天不在 YEAR 年内：退化为跳当前真实月份，保证按钮永远有可见响应
   curMonth=+t.slice(5,7); showMonth(curMonth); selected=t; renderCalendar(); renderPanel();
 }
 
@@ -1559,6 +1567,9 @@ $("#detailBack").onclick = ()=>{
 };
 
 /* ---------- 启动：默认「当月月份一览」= 3:4:3 三栏首页；点「🌌 全年」页签看 12 宫格 ---------- */
+document.title = `${YEAR}年全球航天发射年度总览`;
+$("#pageYear").textContent = `${YEAR}年`;
+$("#yearGlance").textContent = `${YEAR} · 全年发射全貌`;
 $("#asofDate").textContent = DATA_ASOF; $("#asofDate2").textContent = DATA_ASOF;
 (function(){ const t=todayStr(); if(t) curMonth=+t.slice(5,7); })();
 syncTypeUI();   // 初始全选：HTML 里只有「全部」带 .on，这里补齐三个子项高亮，避免显示与实际不同步

@@ -496,6 +496,25 @@ function bjToday(now) {
   return new Date((now || new Date()).getTime() + BJ_OFFSET_MS).toISOString().slice(0, 10);
 }
 
+/**
+ * 流水线当前写入的年度。
+ * AVAILABLE_YEARS 只有一年时用那一年；多年时优先北京今日的公历年，否则取列表最后一项。
+ * @param {number[]} availableYears data.js 的 AVAILABLE_YEARS
+ * @param {string} today "YYYY-MM-DD"
+ * @returns {number}
+ */
+function pickWorkYear(availableYears, today) {
+  if (!Array.isArray(availableYears) || availableYears.length === 0) {
+    throw new Error("AVAILABLE_YEARS 必须是非空数组");
+  }
+  for (const y of availableYears) {
+    if (!Number.isInteger(y)) throw new Error(`AVAILABLE_YEARS 含非整数: ${JSON.stringify(y)}`);
+  }
+  const cal = Number(String(today).slice(0, 4));
+  if (availableYears.includes(cal)) return cal;
+  return availableYears[availableYears.length - 1];
+}
+
 module.exports = {
   PROTECTED_FIELDS,
   UPDATABLE_FIELDS,
@@ -520,4 +539,5 @@ module.exports = {
   bjDate,
   bjTime,
   bjToday,
+  pickWorkYear,
 };

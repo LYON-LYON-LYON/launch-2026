@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 /**
- * merge-data.js — 把 Launch Library 抓取结果合并进 data.js
+ * merge-data.js — 把 Launch Library 抓取结果合并进当前年度文件（data-YYYY.js）
  *
  * 定位：CI / 本地维护脚本，零第三方依赖，不被浏览器加载。
  * 输入：.sync/raw-previous.json、.sync/raw-upcoming.json（由 fetch-launches.js 产出）
- * 输出：data.js（有变更才写）、docs/pending-china.md（追加）、.sync/summary.md（运行摘要）
+ *        data.js（共享目录，只读）+ data-YYYY.js（年度事件，有变更才写）
+ * 输出：data-YYYY.js（有变更才写）、docs/pending-china.md（追加）、.sync/summary.md（运行摘要）
  *
  * 核心安全机制（"宁可漏抓不可污染"）：
  *   1. 中国事件永不入库 —— 命中即分流到 docs/pending-china.md，EVENTS 一行不动；
  *   2. 全局保护字段永不覆盖（name/pl/op/opKey/cat/ty/hl/note/tbd/month/lock/llId）；
  *   3. 逐事件 lock 数组可锁住"事实字段也信人工"的场景（如垣信批次星数先于 API 公布）；
  *   4. 写盘前自检：语法可编译 + 事件不丢失 + 保护字段零漂移，任一不满足则拒绝写盘；
- *   5. 首次运行（data.js 尚无 llId）自动进入"仅回填 llId"模式，保证首轮同步不含内容误改。
+ *   5. 首次运行（年度文件尚无 llId）自动进入"仅回填 llId"模式，保证首轮同步不含内容误改。
  *
  * 用法：
  *   node scripts/merge-data.js                  # 常规合并（首次运行自动仅回填 llId）
@@ -28,7 +29,7 @@ const vm = require("vm");
 const g = require("./glossary.js");
 
 const ROOT = path.join(__dirname, "..");
-const DATA_FILE = path.join(ROOT, "data.js");
+const SHARED_FILE = path.join(ROOT, "data.js");
 const SYNC_DIR = path.join(ROOT, ".sync");
 const DOCS_DIR = path.join(ROOT, "docs");
 const PENDING_FILE = path.join(DOCS_DIR, "pending-china.md");
@@ -38,34 +39,49 @@ const argv = process.argv.slice(2);
 const DRY_RUN = argv.includes("--dry-run");
 const FORCE_UPDATE = argv.includes("--force-update");
 
+function readAvailableYears(sharedRaw) {
+  const sandbox = {};
+  vm.createContext(sandbox);
+  vm.runInContext(sharedRaw + "\n;__y=AVAILABLE_YEARS;", sandbox, { filename: "data.js" });
+  return sandbox.__y;
+}
+
+const SHARED_RAW = fs.readFileSync(SHARED_FILE, "utf8");
+const WORK_YEAR = g.pickWorkYear(readAvailableYears(SHARED_RAW), g.bjToday());
+const YEAR_FILE = path.join(ROOT, `data-${WORK_YEAR}.js`);
+const YEAR_NAME = path.basename(YEAR_FILE);
+
 /* ========================================================================== *
- * 一、data.js 加载（vm 沙箱取运行时对象）
+ * 一、年度文件加载（vm 沙箱：共享目录 + 年度事件）
  * ========================================================================== */
 
 /**
- * 在沙箱中执行 data.js 源码，返回导出对象。
- * @param {string} raw data.js 源码
- * @returns {Object} {EVENTS, ROCKETS, OPERATORS, CATS, SOURCES, DATA_ASOF}
+ * 在沙箱中执行共享目录与年度文件，返回导出对象。
+ * @param {string} yearRaw 年度文件源码
+ * @returns {Object} {EVENTS, ROCKETS, OPERATORS, CATS, SOURCES, DATA_ASOF, YEAR}
  */
-function loadData(raw) {
+function loadData(yearRaw) {
   const sandbox = {};
   vm.createContext(sandbox);
   vm.runInContext(
-    raw + "\n;__export={EVENTS,ROCKETS,OPERATORS,CATS,SOURCES,DATA_ASOF};",
+    SHARED_RAW + "\n" + yearRaw + "\n;__export={EVENTS,ROCKETS,OPERATORS,CATS,SOURCES,DATA_ASOF,YEAR};",
     sandbox,
-    { filename: "data.js" }
+    { filename: YEAR_NAME }
   );
   return sandbox.__export;
 }
 
 /**
- * 语法自检：候选源码能否被编译。
- * @param {string} raw 候选源码
+ * 语法自检：共享目录 + 候选年度源码能否被编译。
+ * @param {string} yearRaw 候选年度源码
  * @returns {string|null} 错误信息；可编译返回 null
  */
-function compileError(raw) {
+function compileError(yearRaw) {
   try {
-    new vm.Script(raw + "\n;({EVENTS,ROCKETS,OPERATORS});", { filename: "data.js" });
+    new vm.Script(
+      SHARED_RAW + "\n" + yearRaw + "\n;({EVENTS,ROCKETS,OPERATORS,DATA_ASOF});",
+      { filename: YEAR_NAME }
+    );
     return null;
   } catch (e) {
     return e.message;
@@ -73,7 +89,7 @@ function compileError(raw) {
 }
 
 /* ========================================================================== *
- * 二、data.js 文本手术（保留原有排版与注释，绝不整体重新序列化）
+ * 二、年度文件文本手术（保留原有排版与注释，绝不整体重新序列化）
  * ========================================================================== */
 
 /**
@@ -147,7 +163,7 @@ function insertField(spanText, field, valueText) {
 }
 
 /**
- * 事件对象 → 单行源码文本（对齐 data.js 现有排版：2 空格缩进 + 行尾逗号）。
+ * 事件对象 → 单行源码文本（对齐年度文件现有排版：2 空格缩进 + 行尾逗号）。
  * @param {Object} ev 事件对象
  * @returns {string}
  */
@@ -184,7 +200,7 @@ function eventToText(ev) {
  * 把 LL 的 launch 对象映射为本站事件字段。
  * 返回 null 表示"应当跳过"（状态未收录 / In Flight / 日期非法）。
  * @param {Object} launch LL launch 对象
- * @param {Object} data data.js 运行时对象（用于取火箭中文显示名）
+ * @param {Object} data 共享目录 + 年度文件的运行时对象（用于取火箭中文显示名）
  * @returns {Object|null}
  */
 function mapLaunch(launch, data, today) {
@@ -262,18 +278,19 @@ const ID_PREFIX = { starlink: "sx", kuiper: "kp", oneweb: "ow", spacex: "ss" };
  * @param {Set<string>} usedIds 已占用的 id 集合
  * @returns {string}
  */
-function genEventId(mapped, usedIds) {
+function genEventId(mapped, usedIds, year) {
   const prefix = ID_PREFIX[mapped.opKey] || "il";
   const month = parseInt(String(mapped.s).slice(5, 7), 10) || 1;
+  const y = year || String(mapped.s || "").slice(0, 4) || "0000";
+  // 新年份前缀，避免 il-m12-1 这类只含月份的 id 在跨年文件之间撞车。存量 2026 id 不改名。
   for (let n = 1; n <= 99; n++) {
-    const id = `${prefix}-m${month}-${n}`;
+    const id = `${y}-${prefix}-m${month}-${n}`;
     if (!usedIds.has(id)) {
       usedIds.add(id);
       return id;
     }
   }
-  // 极端兜底：99 次仍冲突则挂时间戳后缀（实际不可能发生）
-  const fallback = `${prefix}-m${month}-${Date.now()}`;
+  const fallback = `${y}-${prefix}-m${month}-${Date.now()}`;
   usedIds.add(fallback);
   return fallback;
 }
@@ -283,7 +300,7 @@ function genEventId(mapped, usedIds) {
  * ========================================================================== */
 
 function main() {
-  const raw = fs.readFileSync(DATA_FILE, "utf8");
+  const raw = fs.readFileSync(YEAR_FILE, "utf8");
   const data = loadData(raw);
   const oldEvents = data.EVENTS;
   const oldById = new Map(oldEvents.map((ev) => [ev.id, ev]));
@@ -522,7 +539,7 @@ function main() {
       }
       // 新增国际事件
       const newEvent = Object.assign({}, mapped);
-      newEvent.id = genEventId(mapped, usedIds);
+      newEvent.id = genEventId(mapped, usedIds, data.YEAR);
       stats.added.push(newEvent);
       if (newEvent.st === "done" && Number(newEvent.satCount) === 0) {
         stats.needSatCount.push({ id: newEvent.id, name: newEvent.name });
@@ -571,14 +588,14 @@ function main() {
   /* ---- 写盘前自检：语法 / 事件不丢失 / 保护字段零漂移 ---- */
   const blockers = [];
   const compileErr = compileError(newRaw);
-  if (compileErr) blockers.push(`data.js 语法不可编译：${compileErr}`);
+  if (compileErr) blockers.push(`${YEAR_NAME} 语法不可编译：${compileErr}`);
 
   let newData = null;
   if (!compileErr && edits.length > 0) {
     try {
       newData = loadData(newRaw);
     } catch (e) {
-      blockers.push(`data.js 重新加载失败：${e.message}`);
+      blockers.push(`${YEAR_NAME} 重新加载失败：${e.message}`);
     }
     if (newData) {
       if (newData.EVENTS.length !== oldEvents.length + stats.added.length) {
@@ -604,13 +621,13 @@ function main() {
   }
 
   if (blockers.length > 0) {
-    process.stdout.write("========== 合并中止（自检未通过，data.js 未改动） ==========\n");
+    process.stdout.write(`========== 合并中止（自检未通过，${YEAR_NAME} 未改动） ==========\n`);
     for (const b of blockers) process.stdout.write(`  ✘ ${b}\n`);
     fs.mkdirSync(SYNC_DIR, { recursive: true });
     fs.writeFileSync(SUMMARY_FILE, [
       "## 数据自动同步摘要",
       "",
-      "**状态：合并中止** —— 写盘前自检未通过，data.js 未被改动。",
+      `**状态：合并中止** —— 写盘前自检未通过，${YEAR_NAME} 未被改动。`,
       "",
       "### 阻塞项",
       ...blockers.map((b) => `- ${b}`),
@@ -622,7 +639,7 @@ function main() {
   /* ---- 写盘 ---- */
   const hasDataChange = edits.length > 0;
   if (hasDataChange && !DRY_RUN) {
-    fs.writeFileSync(DATA_FILE, newRaw, "utf8");
+    fs.writeFileSync(YEAR_FILE, newRaw, "utf8");
   }
 
   /* ---- 中国待审清单（追加，按 llId 去重） ---- */
@@ -644,7 +661,7 @@ function main() {
           "# 中国发射事件 · 人工待审清单",
           "",
           "> 本文件由 `scripts/merge-data.js` 自动生成：**Launch Library 发现的中国发射事件一律不自动入库**，",
-          "> 只在此列出建议字段值，需人工核实后手工写入 `data.js` 的 EVENTS。",
+          "> 只在此列出建议字段值，需人工核实后手工写入当前年度文件（data-YYYY.js）的 EVENTS。",
           "> 原因：LL 对中国任务覆盖不全且字段质量不稳定，自动合并有误污染风险。",
           "> 核实完成后请删除对应条目，保持清单为空即表示无积压。",
           "",
@@ -663,7 +680,8 @@ function main() {
         lines.push("");
         lines.push(`- **${m.name}**（\`${m.llId}\`）`);
         lines.push(`  - 服务商：${m.lspName || "—"} → 建议 ty=\`${m.ty}\``);
-        lines.push(`  - 建议 id：\`${(ID_PREFIX[m.opKey] || "m") + "-m" + (parseInt(String(m.s).slice(5, 7), 10) || 1)}-?\`（需人工定序号）`);
+        const sugYear = String(m.s || "").slice(0, 4) || String(data.YEAR);
+        lines.push(`  - 建议 id：\`${sugYear}-${ID_PREFIX[m.opKey] || "m"}-m${parseInt(String(m.s).slice(5, 7), 10) || 1}-?\`（需人工定序号；新年份前缀，避免与存量月份 id 跨年撞车）`);
         lines.push(`  - 日期 s/e：\`${m.s}\` / \`${m.e}\`，时刻：\`${m.t}\``);
         lines.push(`  - 火箭 rkKey：\`${m.rkKey || "未收录，需补 glossary"}\`（${m.rk}）`);
         lines.push(`  - 载荷 pl：\`${m.pl}\``);
@@ -693,7 +711,7 @@ function main() {
   L.push("## 数据自动同步摘要");
   L.push("");
   L.push(`- 运行时间：${stamp}`);
-  L.push(`- 运行模式：**${stats.mode}**${backfillOnly ? "（检测到 data.js 尚无 llId，本轮只回填主键、不动事件内容）" : ""}`);
+  L.push(`- 运行模式：**${stats.mode}**${backfillOnly ? `（检测到 ${YEAR_NAME} 尚无 llId，本轮只回填主键、不动事件内容）` : ""}`);
   L.push(`- 抓取量：previous ${stats.fetched.previous} 条 / upcoming ${stats.fetched.upcoming} 条`);
   L.push(`- 匹配到存量事件：${stats.matched} 条`);
   L.push(`- 回填 llId：${stats.llIdBackfilled} 条`);
@@ -702,7 +720,7 @@ function main() {
   L.push(`- 中国事件转人工待审：${stats.pendingChina.length} 条${pendingAppended ? `（新追加 ${pendingAppended} 条）` : "（清单中已存在，未重复追加）"}`);
   L.push(`- DATA_ASOF：\`${stats.dataAsof.old}\` → \`${stats.dataAsof.new}\``);
   L.push(`- 未来日期异常拦截：新增 ${stats.futureAnomalies.length} 条 / 字段 ${stats.futureBlocked.length} 处`);
-  L.push(`- data.js 变动：**${hasDataChange ? "有" : "无"}**${DRY_RUN ? "（--dry-run 未写盘）" : ""}`);
+  L.push(`- ${YEAR_NAME} 变动：**${hasDataChange ? "有" : "无"}**${DRY_RUN ? "（--dry-run 未写盘）" : ""}`);
   L.push("");
 
   if (stats.added.length > 0) {
@@ -811,7 +829,7 @@ function main() {
   for (const l of stats.locked) say(`  🔒 ${l.id} · ${l.field} · API 值 ${JSON.stringify(l.value)} 未应用（已锁）`);
   for (const a of stats.futureAnomalies) say(`  🛡 未入库 ${a.name}（${a.slug}）net=${a.date} 状态=${a.status}`);
   for (const b of stats.futureBlocked) say(`  🛡 ${b.id} · ${b.field} · API 值 ${JSON.stringify(b.value)} 被未来日期拦截`);
-  say(hasDataChange ? `data.js 已更新${DRY_RUN ? "（dry-run 未写盘）" : ""} ✔` : "data.js 无变更");
+  say(hasDataChange ? `${YEAR_NAME} 已更新${DRY_RUN ? "（dry-run 未写盘）" : ""} ✔` : `${YEAR_NAME} 无变更`);
   say(`摘要已写入 ${path.relative(ROOT, SUMMARY_FILE)}`);
   process.exit(0);
 }
