@@ -22,7 +22,7 @@
 
 /* 2026 年度切片。目录表（ROCKETS / OPERATORS / VENDORS / CATS / SOURCES 等）在 data.js，须先于本文件加载。
    全局名与拆分前相同：YEAR、DATA_ASOF、EVENTS、MILESTONES。 */
-const DATA_ASOF = "2026-12-08";   // 数据整理基准日期
+const DATA_ASOF = "2026-12-09";   // 数据整理基准日期
 const YEAR = 2026;
 
 const EVENTS = [
