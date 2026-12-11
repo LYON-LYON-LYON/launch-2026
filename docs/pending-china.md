@@ -1481,3 +1481,20 @@
   - 卫星数 satCount：`0`（API 正则抓取，务必核实）
   - 运营方 opKey：`intl`，分类 cat：`other`
   - LL 状态 Success → 建议 st=`done`
+## 2026-12-12 自动同步（1 条）
+
+| LL slug | 建议名称 | 日期 | 火箭 | 发射场 | 建议 ty | 建议 opKey | 星数 | LL 状态 |
+|---|---|---|---|---|---|---|---|---|
+| `long-march-4b-gaofen-7-02` | Gaofen 7-02 | 2026-12-11 | 长征四号乙（cz4b） | 太原卫星发射中心·9号工位 | 国发 | intl | 0 | Success |
+
+### 逐条建议字段值
+
+- **Gaofen 7-02**（`long-march-4b-gaofen-7-02`）
+  - 服务商：China Aerospace Science and Technology Corporation → 建议 ty=`国发`
+  - 建议 id：`2026-m-m12-?`（需人工定序号；新年份前缀，避免与存量月份 id 跨年撞车）
+  - 日期 s/e：`2026-12-11` / `2026-12-11`，时刻：`11:11`
+  - 火箭 rkKey：`cz4b`（长征四号乙）
+  - 载荷 pl：`Gaofen 7-02`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 Success → 建议 st=`done`

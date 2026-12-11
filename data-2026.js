@@ -22,7 +22,7 @@
 
 /* 2026 年度切片。目录表（ROCKETS / OPERATORS / VENDORS / CATS / SOURCES 等）在 data.js，须先于本文件加载。
    全局名与拆分前相同：YEAR、DATA_ASOF、EVENTS、MILESTONES。 */
-const DATA_ASOF = "2026-12-11";   // 数据整理基准日期
+const DATA_ASOF = "2026-12-12";   // 数据整理基准日期
 const YEAR = 2026;
 
 const EVENTS = [
@@ -280,6 +280,9 @@ const EVENTS = [
 
   /* --- 自动同步新增（Launch Library 2.2） --- */
   {id:"2026-ow-m12-1", name:"OneWeb 21", s:"2026-12-07", e:"2026-12-07", t:"23:50", rk:"Falcon 9", rkKey:"falcon9", pl:"OneWeb 21 ×32", satCount:32, site:"加州范登堡·4E工位", op:"OneWeb·Eutelsat", opKey:"oneweb", cat:"oneweb", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"falcon-9-block-5-oneweb-21"},
+
+  /* --- 自动同步新增（Launch Library 2.2） --- */
+  {id:"2026-il-m12-1", name:"NROL-53", s:"2026-12-11", e:"2026-12-11", t:"22:00", rk:"Falcon 9", rkKey:"falcon9", pl:"NROL-53", satCount:0, site:"加州范登堡·4E工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"falcon-9-block-5-nrol-53"},
 ];
 
 /* 大事记 */
