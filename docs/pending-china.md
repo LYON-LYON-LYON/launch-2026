@@ -1515,3 +1515,20 @@
 **国际侧**：12-03~12-14 区间 LL2 共 11 条，其中 Soyuz/Rassvet-3、CHORUS、NROL-132、OneWeb 21、NROL-53、Angara-1.2 等已由自动同步入库；12-14 15:25 北京长十二星网组（LL2 Go）当时尚未发射，保持待审。
 
 **未来一周关注**：12-15 力箭一号 Unknown、12-18 Ariane 62 / Metop-SG B1、12-19 Amazon Leo LF-04、12-20 长八甲星网组（LL2 TBC）、12-22 Starlink 15-19。
+## 2026-12-15 自动同步（1 条）
+
+| LL slug | 建议名称 | 日期 | 火箭 | 发射场 | 建议 ty | 建议 opKey | 星数 | LL 状态 |
+|---|---|---|---|---|---|---|---|---|
+| `long-march-12-satnet-leo-group-31` | SatNet LEO Group 31 | 2026-12-14 | 长征十二号（cz12） | 文昌航天发射场·2号工位 | 国发 | intl | 0 | Success |
+
+### 逐条建议字段值
+
+- **SatNet LEO Group 31**（`long-march-12-satnet-leo-group-31`）
+  - 服务商：China Aerospace Science and Technology Corporation → 建议 ty=`国发`
+  - 建议 id：`2026-m-m12-?`（需人工定序号；新年份前缀，避免与存量月份 id 跨年撞车）
+  - 日期 s/e：`2026-12-14` / `2026-12-14`，时刻：`15:25`
+  - 火箭 rkKey：`cz12`（长征十二号）
+  - 载荷 pl：`SatNet LEO Group 31`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 Success → 建议 st=`done`
