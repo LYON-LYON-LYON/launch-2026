@@ -1572,3 +1572,20 @@
 | USSF-491 / Metop-SG B1 / Amazon Leo LF-04 / Starlink Group 15-21 | LL2 均为 Go，分别北京 12-17 12:16、12-18 08:36、12-19 16:53、12-20 00:35 | 国际侧按定日计划入库（`2026-il-m12-4`、`2026-il-m12-5`、`kp-m12-1` 由待排期转定日、`sx-m11-2` 由 11 月待排期转定日）；待 Success 后自动闭环 |
 
 **长征系列飞行号无变化**：12-14 星网低轨31组仍为第 686 飞；12-16 力箭一号为商业固体火箭，不计入长征系列；下一次长征发射待官宣。
+## 2026-12-18 自动同步（1 条）
+
+| LL slug | 建议名称 | 日期 | 火箭 | 发射场 | 建议 ty | 建议 opKey | 星数 | LL 状态 |
+|---|---|---|---|---|---|---|---|---|
+| `long-march-2c-unknown-payload` | Unknown Payload | 2026-12-24 | 长征二号丙（cz2c） | 西昌卫星发射中心·3号工位 | 国发 | intl | 0 | Go |
+
+### 逐条建议字段值
+
+- **Unknown Payload**（`long-march-2c-unknown-payload`）
+  - 服务商：China Aerospace Science and Technology Corporation → 建议 ty=`国发`
+  - 建议 id：`2026-m-m12-?`（需人工定序号；新年份前缀，避免与存量月份 id 跨年撞车）
+  - 日期 s/e：`2026-12-24` / `2026-12-24`，时刻：`22:25`
+  - 火箭 rkKey：`cz2c`（长征二号丙）
+  - 载荷 pl：`Unknown Payload`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 Go → 建议 st=`plan`
