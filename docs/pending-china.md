@@ -1606,3 +1606,20 @@
   - 卫星数 satCount：`0`（API 正则抓取，务必核实）
   - 运营方 opKey：`intl`，分类 cat：`other`
   - LL 状态 TBC → 建议 st=`plan`
+## 2026-12-19 自动同步（1 条）
+
+| LL slug | 建议名称 | 日期 | 火箭 | 发射场 | 建议 ty | 建议 opKey | 星数 | LL 状态 |
+|---|---|---|---|---|---|---|---|---|
+| `long-march-6a-yaogan-50-05` | Yaogan 50-05 | 2026-12-19 | 长征六号改/甲（cz6a） | 太原卫星发射中心·9A工位 | 国发 | intl | 0 | Success |
+
+### 逐条建议字段值
+
+- **Yaogan 50-05**（`long-march-6a-yaogan-50-05`）
+  - 服务商：China Aerospace Science and Technology Corporation → 建议 ty=`国发`
+  - 建议 id：`2026-m-m12-?`（需人工定序号；新年份前缀，避免与存量月份 id 跨年撞车）
+  - 日期 s/e：`2026-12-19` / `2026-12-19`，时刻：`01:12`
+  - 火箭 rkKey：`cz6a`（长征六号改/甲）
+  - 载荷 pl：`Yaogan 50-05`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 Success → 建议 st=`done`
