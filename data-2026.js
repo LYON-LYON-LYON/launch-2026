@@ -22,7 +22,7 @@
 
 /* 2026 年度切片。目录表（ROCKETS / OPERATORS / VENDORS / CATS / SOURCES 等）在 data.js，须先于本文件加载。
    全局名与拆分前相同：YEAR、DATA_ASOF、EVENTS、MILESTONES。 */
-const DATA_ASOF = "2026-12-20";   // 数据整理基准日期
+const DATA_ASOF = "2026-12-21";   // 数据整理基准日期
 const YEAR = 2026;
 
 const EVENTS = [
@@ -175,7 +175,7 @@ const EVENTS = [
   {id:"sx-m10-3", name:"Starlink Group 15-16（一箭27星）", s:"2026-10-27", e:"2026-10-27", t:"15:25", rk:"Falcon 9", rkKey:"falcon9", pl:"Starlink v2 mini ×27", satCount:27, site:"加州范登堡·4E工位", op:"SpaceX·星链", opKey:"starlink", cat:"spacex", ty:"国外", st:"done", hl:0, src:"launchlib", llId:"falcon-9-block-5-starlink-group-15-16", note:"net=2026-10-27T07:25Z（北京10-27 15:25），范登堡 SLC-4E，一箭27星。助推器 B1082 第26次飞行，回收船 OCISLY 成功回收。原定 10-24 05:29Z，四度推迟后成功；2026年 SpaceX 第117次 Falcon 9 发射。"},
   {id:"sx-m10-4", name:"Starlink Group 15-18（一箭27星）", s:"2026-10-31", e:"2026-10-31", t:"12:04", rk:"Falcon 9", rkKey:"falcon9", pl:"Starlink v2 mini ×27", satCount:27, site:"加州范登堡·4E工位", op:"SpaceX·星链", opKey:"starlink", cat:"spacex", ty:"国外", st:"done", hl:0, src:"launchlib", llId:"falcon-9-block-5-starlink-group-15-18", note:"SpaceX 官方：10-30 21:04 PT（北京10-31 12:04，UTC 04:04）范登堡 SLC-4E 发射成功，27颗 v2 mini 入轨；助推器 B1093 第18次飞行并回收于 OCISLY（18/18）。Falcon 9 第701次任务、2026年第118次；原定 10-29，两度推迟后成功。"},
   {id:"sx-m11-1", name:"Starlink 11月组网（占位·转12月待排期）", s:"", e:"", t:"待定", rk:"Falcon 9", rkKey:"falcon9", pl:"Starlink v2 mini（批次待定）", satCount:0, site:"佛州/加州交替", op:"SpaceX·星链", opKey:"starlink", cat:"spacex", ty:"国外", st:"plan", tbd:1, month:12, hl:0, src:"tbd", note:"原按 11-08~11-24 窗口估计 11 月共 4 次星链组网（Group 15-21 已单独转待排期，见 sx-m11-2）。11-26 复核：该占位窗口内 Launch Library 2 无对应 Falcon 9 Starlink 批次实绩；11 月国际侧唯一的星链发射是 11-14 Starship Flight 15 送 Group 31-2（已由 ss-m11-1 记录），原估「其余约3次」未兑现。转 12 月待排期，具体批次与时间以 SpaceX 公告为准。"},
-  {id:"sx-m11-2", name:"Starlink Group 15-21（一箭27星）", s:"2026-12-21", e:"2026-12-21", t:"00:35", rk:"Falcon 9", rkKey:"falcon9", pl:"Starlink v2 mini ×27", satCount:27, site:"加州范登堡·4E工位", op:"SpaceX·星链", opKey:"starlink", cat:"spacex", ty:"国外", st:"plan", month:12, hl:0, src:"launchlib", llId:"falcon-9-block-5-starlink-group-15-21", note:"LL2 12-17 复核：状态 Go，net=2026-12-19T16:35:00Z（北京 12-20 00:35），范登堡 SLC-4E，一箭27颗 v2 mini。原为 11 月待排期（last_updated=2026-11-03，TBD），11 月窗口未实施；12-17 检索见明确窗口，转 12-20 定日计划。待 Success 后自动闭环。"},
+  {id:"sx-m11-2", name:"Starlink Group 15-21（一箭27星）", s:"2026-12-24", e:"2026-12-24", t:"00:35", rk:"Falcon 9", rkKey:"falcon9", pl:"Starlink v2 mini ×27", satCount:27, site:"加州范登堡·4E工位", op:"SpaceX·星链", opKey:"starlink", cat:"spacex", ty:"国外", st:"plan", month:12, hl:0, src:"launchlib", llId:"falcon-9-block-5-starlink-group-15-21", note:"LL2 12-17 复核：状态 Go，net=2026-12-19T16:35:00Z（北京 12-20 00:35），范登堡 SLC-4E，一箭27颗 v2 mini。原为 11 月待排期（last_updated=2026-11-03，TBD），11 月窗口未实施；12-17 检索见明确窗口，转 12-20 定日计划。待 Success 后自动闭环。"},
   {id:"sx-m12-1", name:"Starlink 12月组网（计划×4）", s:"2026-12-01", e:"2026-12-29", t:"窗口", rk:"Falcon 9", rkKey:"falcon9", pl:"Starlink v2 mini ×约90颗", satCount:0, site:"佛州/加州交替", op:"SpaceX·星链", opKey:"starlink", cat:"spacex", ty:"国外", st:"plan", hl:0, src:"est", note:"12月预计4次·全年星链~70次·~1500颗入轨；首个明确批次 Group 15-21 见 sx-m11-2（北京 12-20 00:35）。"},
 
   /* --- Starship 验证（2026年继续高频测试） --- */
