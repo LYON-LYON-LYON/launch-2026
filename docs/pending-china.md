@@ -1623,3 +1623,18 @@
   - 卫星数 satCount：`0`（API 正则抓取，务必核实）
   - 运营方 opKey：`intl`，分类 cat：`other`
   - LL 状态 Success → 建议 st=`done`
+
+## 2026-12-21 核实结论（例行更新）
+
+| 核查项 | 官方/权威结论 | 处理结果 |
+|---|---|---|
+| Yaogan 50-05（`long-march-6a-yaogan-50-05`） | 央视新闻/央广网/人民日报客户端：12-19 01:12 北京，太原卫星发射中心长征六号改成功发射遥感五十号05星，顺利入轨；长征系列第 687 飞 | 入库 `m12-12`，`satCount=1`、`src=xinhua`、llId 保留；早期 Unknown Payload 占位作废 |
+| USSF-491（`falcon-9-block-5-ussf-491`） | LL2 Success，net=12-17T06:19:16Z（北京 14:19），非原记录 12:16 | 自动同步已闭环，人工校正 `t=14:19` 并更新 note |
+| Amazon Leo LF-04（`falcon-9-block-5-amazon-leo-lf-04`） | LL2 Success，net=12-19T11:18:00Z（北京 19:18），24 星，非原记录 16:53 | 自动同步已闭环，人工校正 `t=19:18` 并更新 note |
+| Metop-SG B1（`ariane-62-metop-sg-b1`） | LL2 Go 改期至 12-22T00:36Z（北京 12-22 08:36），原 12-18 窗口未实施 | 自动同步已改期至 12-22，note 补记沿革 |
+| Starlink Group 15-21（`falcon-9-block-5-starlink-group-15-21`） | LL2 Go 改期至 12-23T20:02Z（北京 12-24 04:02），原 12-20 00:35 未实施 | 自动同步只改日期未改时刻，人工校正 `t=04:02` 并补 note |
+| SatNet LEO Group TBD?（`long-march-8a-satnet-leo-group-tbd`） | LL2 In Flight，net=12-21T00:46Z（北京 08:46），海南商发 LC-1；文昌 12-17 禁飞通告与 Sky Brokers / SatNet News 排期指向低轨32组一箭9星，官方通稿未出 | 新增 `m12-13` 为 plan/进行中，llId 保留；待官方确认后闭环，星数暂记 0 |
+| HASTE / Blizzard（`haste-blizzard`） | LL2 Success，北京 12-17 04:39 自瓦洛普斯 LC-2 发射 | 自动同步新增 `2026-il-m12-6`，本轮不改 |
+| 12-22 Kuaizhou 11 / Starship Flight 16 | LL2 Go，分别北京 12-22 02:35（酒泉 LA-95A）、12-22 05:00（星舰）；后者送 Starlink Group 31-3 | 中国任务只记待审；国际 Starship 待后续窗口确认，暂不新增事件 |
+
+**长征系列飞行号**：12-14 星网31组第 686 飞 → 12-19 遥感五十号05星第 **687** 飞；12-21 长八甲星网组待官宣后顺延。
