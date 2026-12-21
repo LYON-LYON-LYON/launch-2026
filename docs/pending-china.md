@@ -1638,3 +1638,20 @@
 | 12-22 Kuaizhou 11 / Starship Flight 16 | LL2 Go，分别北京 12-22 02:35（酒泉 LA-95A）、12-22 05:00（星舰）；后者送 Starlink Group 31-3 | 中国任务只记待审；国际 Starship 待后续窗口确认，暂不新增事件 |
 
 **长征系列飞行号**：12-14 星网31组第 686 飞 → 12-19 遥感五十号05星第 **687** 飞；12-21 长八甲星网组待官宣后顺延。
+## 2026-12-21 自动同步（1 条）
+
+| LL slug | 建议名称 | 日期 | 火箭 | 发射场 | 建议 ty | 建议 opKey | 星数 | LL 状态 |
+|---|---|---|---|---|---|---|---|---|
+| `long-march-8a-satnet-leo-group-32` | SatNet LEO Group 32 | 2026-12-21 | 长征八号甲/改进型（cz8a） | 文昌航天发射场·1号工位 | 国发 | intl | 0 | Success |
+
+### 逐条建议字段值
+
+- **SatNet LEO Group 32**（`long-march-8a-satnet-leo-group-32`）
+  - 服务商：China Aerospace Science and Technology Corporation → 建议 ty=`国发`
+  - 建议 id：`2026-m-m12-?`（需人工定序号；新年份前缀，避免与存量月份 id 跨年撞车）
+  - 日期 s/e：`2026-12-21` / `2026-12-21`，时刻：`08:46`
+  - 火箭 rkKey：`cz8a`（长征八号甲/改进型）
+  - 载荷 pl：`SatNet LEO Group 32`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 Success → 建议 st=`done`
