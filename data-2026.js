@@ -22,7 +22,7 @@
 
 /* 2026 年度切片。目录表（ROCKETS / OPERATORS / VENDORS / CATS / SOURCES 等）在 data.js，须先于本文件加载。
    全局名与拆分前相同：YEAR、DATA_ASOF、EVENTS、MILESTONES。 */
-const DATA_ASOF = "2026-12-21";   // 数据整理基准日期
+const DATA_ASOF = "2026-12-22";   // 数据整理基准日期
 const YEAR = 2026;
 
 const EVENTS = [
@@ -292,7 +292,7 @@ const EVENTS = [
   {id:"2026-il-m12-2", name:"Insight In Shining Armor (BlackSky Gen-3 6)", s:"2026-12-14", e:"2026-12-14", t:"20:34", rk:"Electron", rkKey:"electron", pl:"Insight In Shining Armor (BlackSky Gen-3 6)", satCount:0, site:"新西兰·玛西亚半岛·1A工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"electron-insight-in-shining-armor-blacksky-gen-3-6"},
   {id:"2026-il-m12-3", name:"USSF-321", s:"2026-12-14", e:"2026-12-14", t:"10:10", rk:"Falcon 9", rkKey:"falcon9", pl:"USSF-321", satCount:0, site:"加州范登堡·4E工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"falcon-9-block-5-ussf-321"},
   {id:"2026-il-m12-4", name:"USSF-491", s:"2026-12-17", e:"2026-12-17", t:"14:19", rk:"Falcon 9", rkKey:"falcon9", pl:"USSF-491（Starshield / SDN Backbone）", satCount:0, site:"加州范登堡·4E工位", op:"美国太空军", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", llId:"falcon-9-block-5-ussf-491", note:"LL2 12-21 复核：状态 Success，net=2026-12-17T06:19:16Z（北京 14:19），Falcon 9 Block 5 自范登堡 SLC-4E 成功执行 USSF-491，任务为美国太空军 Starshield / SDN Backbone 批量卫星。原 12-17 记录的北京 12:16 为早期窗口，实际推迟约 2 小时，自动同步已闭环。"},
-  {id:"2026-il-m12-5", name:"Metop-SG B1", s:"2026-12-22", e:"2026-12-22", t:"08:36", rk:"Ariane 6 · 62构型", rkKey:"ariane6", pl:"Metop-SG B1（EUMETSAT 第二代极轨气象卫星）", satCount:0, site:"法属圭亚那 · 库鲁 ELA-4", op:"EUMETSAT", opKey:"intl", cat:"other", ty:"国外", st:"plan", hl:0, src:"launchlib", llId:"ariane-62-metop-sg-b1", note:"LL2 12-21 复核：状态 Go，net=2026-12-22T00:36:00Z（北京 12-22 08:36），Ariane 62 自库鲁 ELA-4 发射 EUMETSAT 第二代 Metop 系列第二颗 Metop-SG B1。原 12-17 记录的 12-18 窗口推迟 4 天，自动同步已改期；待 Success 后闭环。"},
+  {id:"2026-il-m12-5", name:"Metop-SG B1", s:"2026-12-23", e:"2026-12-23", t:"08:36", rk:"Ariane 6 · 62构型", rkKey:"ariane6", pl:"Metop-SG B1（EUMETSAT 第二代极轨气象卫星）", satCount:0, site:"法属圭亚那 · 库鲁 ELA-4", op:"EUMETSAT", opKey:"intl", cat:"other", ty:"国外", st:"plan", hl:0, src:"launchlib", llId:"ariane-62-metop-sg-b1", note:"LL2 12-21 复核：状态 Go，net=2026-12-22T00:36:00Z（北京 12-22 08:36），Ariane 62 自库鲁 ELA-4 发射 EUMETSAT 第二代 Metop 系列第二颗 Metop-SG B1。原 12-17 记录的 12-18 窗口推迟 4 天，自动同步已改期；待 Success 后闭环。"},
 
   /* --- 自动同步新增（Launch Library 2.2） --- */
   {id:"2026-il-m12-6", name:"Blizzard", s:"2026-12-17", e:"2026-12-17", t:"04:39", rk:"Electron", rkKey:"electron", pl:"Blizzard", satCount:0, site:"弗吉尼亚·瓦洛普斯·2号工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"haste-blizzard"},
