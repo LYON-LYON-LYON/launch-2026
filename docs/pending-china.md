@@ -1685,3 +1685,20 @@
 **长征系列飞行号**：12-19 遥感五十号05星第 687 飞 → 12-21 星网低轨32组第 **688** 飞。12-22 快舟一号甲第 31 飞属快舟序列，不计入长征序列。
 
 **来源**：国家航天局 https://www.cnsa.gov.cn/n6758823/n6758838/c10829720/content.html ；科技日报 https://www.stdaily.com/web/gdxw/2026-12/21/content_633470.html ；新华社/央视（12-22 微厘空间双星）https://www.stdaily.com/web/gdxw/2026-12/22/content_633831.html 、 https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=8390022864555421620&channelId=1119 。
+## 2026-12-22 自动同步（1 条）
+
+| LL slug | 建议名称 | 日期 | 火箭 | 发射场 | 建议 ty | 建议 opKey | 星数 | LL 状态 |
+|---|---|---|---|---|---|---|---|---|
+| `smart-dragon-3-geely-constellation-group-07` | Geely Constellation Group 07? | 2026-12-27 | 捷龙三号（jl3） | Haiyang Oriental Spaceport | 国发 | intl | 0 | Go |
+
+### 逐条建议字段值
+
+- **Geely Constellation Group 07?**（`smart-dragon-3-geely-constellation-group-07`）
+  - 服务商：China Rocket Co. Ltd. → 建议 ty=`国发`
+  - 建议 id：`2026-m-m12-?`（需人工定序号；新年份前缀，避免与存量月份 id 跨年撞车）
+  - 日期 s/e：`2026-12-27` / `2026-12-27`，时刻：`08:50`
+  - 火箭 rkKey：`jl3`（捷龙三号）
+  - 载荷 pl：`Geely Constellation Group 07?`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 Go → 建议 st=`plan`
