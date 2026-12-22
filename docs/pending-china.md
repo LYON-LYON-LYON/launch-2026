@@ -1672,3 +1672,16 @@
   - 卫星数 satCount：`160`（API 正则抓取，务必核实）
   - 运营方 opKey：`intl`，分类 cat：`other`
   - LL 状态 Success → 建议 st=`done`
+## 2026-12-22 人工核实结论
+
+| LL slug | 自动建议 | 官方核实 | 处理 |
+|---|---|---|---|
+| `long-march-8a-satnet-leo-group-32` | Success，北京 12-21 08:46，satCount=0，opKey=intl | 国家航天局/中国航天科技集团：12-21 08:46 海南商发长征八号甲成功发射卫星互联网低轨32组，长征系列第 688 飞；星数官方未披露 | 闭环 `m12-13` 为 done/src=xinhua，llId 由旧占位 `long-march-8a-satnet-leo-group-tbd` 换成新 slug；satCount 保持 0 |
+| `kuaizhou-1a-centispace-1-group-07-01-02` | Success，北京 12-22 02:37，satCount=160，rkKey 未收录 | 新华社/央视/科技日报：实际为微厘空间低轨卫星系统07组01星、02星，酒泉快舟一号甲一箭双星；160 系正则把星座规划总数误抓为该批星数；快舟一号甲第 31 飞、快舟系列第 42 飞 | 新增 `m12-14`，satCount=2 并 lock；补 `ROCKETS.kz1a` 与 glossary 映射，运营方沿用 `weili` |
+| `starship-starlink-group-31-3-starship-flight-16` | In Flight，net=12-21T21:13:56Z | 仅「飞行中」，未见 Success 通稿 | 不闭环、不新增，下一轮继续观察 |
+| `ariane-62-metop-sg-b1` | Go，net 改至 12-23T00:36Z | 由 12-22 再顺延一天至北京 12-23 08:36 | `2026-il-m12-5` 日期与 note 同步修正，待 Success 闭环 |
+| `electron-loxd-loaded-loxsat-1` | Go，net=12-23T01:45Z | 定日计划，搭载 LOXSAT 1 技术验证星 | 新增 `2026-il-m12-7`（北京 09:45），待 Success 闭环 |
+
+**长征系列飞行号**：12-19 遥感五十号05星第 687 飞 → 12-21 星网低轨32组第 **688** 飞。12-22 快舟一号甲第 31 飞属快舟序列，不计入长征序列。
+
+**来源**：国家航天局 https://www.cnsa.gov.cn/n6758823/n6758838/c10829720/content.html ；科技日报 https://www.stdaily.com/web/gdxw/2026-12/21/content_633470.html ；新华社/央视（12-22 微厘空间双星）https://www.stdaily.com/web/gdxw/2026-12/22/content_633831.html 、 https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=8390022864555421620&channelId=1119 。

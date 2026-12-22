@@ -28,7 +28,7 @@ const VENDORS = {
       hq: "北京",
       site: "酒泉/太原/海上",
       intro: "前身为航天工业部，以导弹武器系统见长，快舟系列固体运载火箭实现快速发射能力，主打「一周内完成测试出厂」的快响应模式。",
-      models: ["kz11"]
+      models: ["kz1a","kz11"]
     },
     "landspace": {
       name: "蓝箭航天",
@@ -278,6 +278,7 @@ const ROCKETS = {
   "cz12a":    {name:"长征十二号甲",    vendor:"中国航天科技集团六院",      type:"液体", fuel:"液氧煤油", leo:"LEO·10t", note:"可复用验证"},
   "cz12b":    {name:"长征十二号乙",    vendor:"中国航天科技集团六院",      type:"液体", fuel:"液氧煤油", leo:"LEO·10t", note:"2026首飞"},
   "cz10b":    {name:"长征十号乙",      vendor:"中国航天科技集团一院",      type:"液体", fuel:"液氧液氢+煤油", leo:"70t(未来载人登月)", note:"2026首飞·海上回收"},
+  "kz1a":     {name:"快舟一号甲",      vendor:"中国航天科工集团",          type:"固体", fuel:"固体", leo:"SSO 700km·0.3t", note:"快响应·商业发射"},
   "kz11":     {name:"快舟十一号",      vendor:"中国航天科工集团",          type:"固体", fuel:"固体", leo:"1.5t", note:"快响应"},
   "jl3":      {name:"捷龙三号",        vendor:"中国航天科技集团一院",      type:"固体", fuel:"固体", leo:"LEO·1.5t", note:"海上发射"},
   "lz1":      {name:"力箭一号",        vendor:"中科宇航",                  type:"固体", fuel:"固体", leo:"LEO·2t", note:"商业固体"},

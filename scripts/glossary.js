@@ -97,6 +97,8 @@ const ROCKET_KEY = {
   "long march 12": "cz12",
   "long march 12a": "cz12a",
   "long march 12b": "cz12b",
+  "kuaizhou 1a": "kz1a",
+  "kuaizhou-1a": "kz1a",
   "kuaizhou 11": "kz11",
   "kuaizhou-11": "kz11",
   "smart dragon 3": "jl3",
