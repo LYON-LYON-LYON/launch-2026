@@ -296,7 +296,7 @@ const EVENTS = [
 
   /* --- 自动同步新增（Launch Library 2.2） --- */
   {id:"2026-il-m12-6", name:"Blizzard", s:"2026-12-17", e:"2026-12-17", t:"04:39", rk:"Electron", rkKey:"electron", pl:"Blizzard", satCount:0, site:"弗吉尼亚·瓦洛普斯·2号工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"haste-blizzard"},
-  {id:"2026-il-m12-7", name:"LOXSAT 1（LOX'd & Loaded）", s:"2026-12-23", e:"2026-12-23", t:"09:45", rk:"Electron", rkKey:"electron", pl:"LOX'd & Loaded · LOXSAT 1 技术验证星", satCount:0, site:"新西兰·玛西亚半岛·1A工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"plan", hl:0, src:"launchlib", llId:"electron-loxd-loaded-loxsat-1", note:"LL2 12-22：状态 Go，net=2026-12-23T01:45:00Z（北京 09:45），Electron 自玛西亚半岛 1A 工位执行 LOX'd & Loaded 任务，搭载 LOXSAT 1 技术验证星；具体时刻以官方临场通报为准，待 Success 后闭环。"},
+  {id:"2026-il-m12-7", name:"LOXSAT 1（LOX'd & Loaded）", s:"2026-12-23", e:"2026-12-23", t:"09:45", rk:"Electron", rkKey:"electron", pl:"LOX'd & Loaded · LOXSAT 1 技术验证星", satCount:0, site:"新西兰·玛西亚半岛·1A工位", op:"国际商业任务", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", llId:"electron-loxd-loaded-loxsat-1", note:"LL2 12-22：状态 Go，net=2026-12-23T01:45:00Z（北京 09:45），Electron 自玛西亚半岛 1A 工位执行 LOX'd & Loaded 任务，搭载 LOXSAT 1 技术验证星；具体时刻以官方临场通报为准，待 Success 后闭环。"},
 
   /* --- 自动同步新增（Launch Library 2.2） --- */
   {id:"2026-ss-m12-1", name:"Starlink Group 31-3 (Starship Flight 16)", s:"2026-12-22", e:"2026-12-22", t:"05:13", rk:"Starship", rkKey:"starship", pl:"Starlink Group 31-3 (Starship Flight 16)", satCount:0, site:"德州博卡奇卡·Starbase", op:"SpaceX", opKey:"spacex", cat:"verify", ty:"国外", st:"done", hl:0, src:"launchlib", note:"", llId:"starship-starlink-group-31-3-starship-flight-16"},
