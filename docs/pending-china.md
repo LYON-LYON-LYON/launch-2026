@@ -1718,3 +1718,20 @@
 **长征系列飞行号**：12-21 星网低轨32组第 688 飞；12-22~12-24 暂无新增长征发射官方通稿。
 
 **来源**：LL2 2.2.0 API（2026-12-24 复核）；新浪财经/快科技/科技媒体（星舰 16 飞双塔捕获）；NASA/Rocket Lab 12-23 消息（LOXSAT 1）。
+## 2026-12-25 自动同步（1 条）
+
+| LL slug | 建议名称 | 日期 | 火箭 | 发射场 | 建议 ty | 建议 opKey | 星数 | LL 状态 |
+|---|---|---|---|---|---|---|---|---|
+| `long-march-2c-yaogan-51-01-to-03` | Yaogan 51-01 to 03 | 2026-12-24 | 长征二号丙（cz2c） | 西昌卫星发射中心·3号工位 | 国发 | intl | 0 | Success |
+
+### 逐条建议字段值
+
+- **Yaogan 51-01 to 03**（`long-march-2c-yaogan-51-01-to-03`）
+  - 服务商：China Aerospace Science and Technology Corporation → 建议 ty=`国发`
+  - 建议 id：`2026-m-m12-?`（需人工定序号；新年份前缀，避免与存量月份 id 跨年撞车）
+  - 日期 s/e：`2026-12-24` / `2026-12-24`，时刻：`22:27`
+  - 火箭 rkKey：`cz2c`（长征二号丙）
+  - 载荷 pl：`Yaogan 51-01 to 03`
+  - 卫星数 satCount：`0`（API 正则抓取，务必核实）
+  - 运营方 opKey：`intl`，分类 cat：`other`
+  - LL 状态 Success → 建议 st=`done`

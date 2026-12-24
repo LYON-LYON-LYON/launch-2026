@@ -22,7 +22,7 @@
 
 /* 2026 年度切片。目录表（ROCKETS / OPERATORS / VENDORS / CATS / SOURCES 等）在 data.js，须先于本文件加载。
    全局名与拆分前相同：YEAR、DATA_ASOF、EVENTS、MILESTONES。 */
-const DATA_ASOF = "2026-12-24";   // 数据整理基准日期
+const DATA_ASOF = "2026-12-25";   // 数据整理基准日期
 const YEAR = 2026;
 
 const EVENTS = [
@@ -298,7 +298,7 @@ const EVENTS = [
   {id:"2026-il-m12-7", name:"LOXSAT 1（LOX'd & Loaded）", s:"2026-12-23", e:"2026-12-23", t:"13:16", rk:"Electron", rkKey:"electron", pl:"LOX'd & Loaded · Eta Space LOXSAT 液氧低温加注验证载荷", satCount:0, site:"新西兰·玛西亚半岛·1A工位", op:"Eta Space / NASA", opKey:"intl", cat:"other", ty:"国外", st:"done", hl:0, src:"launchlib", llId:"electron-loxd-loaded-loxsat-1", note:"LL2 12-24 复核：Launch Successful，net=2026-12-23T05:16:00Z（北京 13:16），Electron 自玛西亚半岛 LC-1B 升空，将 Eta Space 的 LOXSAT 载荷集成于 Rocket Lab Photon 平台送入约 450km LEO，系 NASA Tipping Point 低温推进剂在轨储存与管理技术验证任务（约 9 个月验证期）。此前 12-22 因天气由 12-22 推迟至 12-23 09:45 窗口，实际 13:16 发射；自动同步只闭环状态未校正时刻，本轮按 LL2 net 回填 13:16。"},
 
   /* --- 自动同步新增（Launch Library 2.2） --- */
-  {id:"2026-il-m12-8", name:"BlackSky Gen-3 7", s:"2026-12-26", e:"2026-12-26", t:"20:45", rk:"Electron", rkKey:"electron", pl:"BlackSky Gen-3 7 商业遥感卫星", satCount:0, site:"新西兰·玛西亚半岛", op:"BlackSky", opKey:"intl", cat:"other", ty:"国外", st:"plan", hl:0, src:"launchlib", llId:"electron-blacksky-gen-3-7", note:"LL2 12-24：状态 Go，net=2026-12-26T12:45:00Z（北京 20:45），Electron 为 BlackSky 发射第 7 颗 Gen-3 高分辨率遥感卫星；具体工位与时刻以官方临场通报为准，待 Success 后闭环。"},
+  {id:"2026-il-m12-8", name:"BlackSky Gen-3 7", s:"2026-12-27", e:"2026-12-27", t:"20:45", rk:"Electron", rkKey:"electron", pl:"BlackSky Gen-3 7 商业遥感卫星", satCount:0, site:"新西兰·玛西亚半岛", op:"BlackSky", opKey:"intl", cat:"other", ty:"国外", st:"plan", hl:0, src:"launchlib", llId:"electron-blacksky-gen-3-7", note:"LL2 12-24：状态 Go，net=2026-12-26T12:45:00Z（北京 20:45），Electron 为 BlackSky 发射第 7 颗 Gen-3 高分辨率遥感卫星；具体工位与时刻以官方临场通报为准，待 Success 后闭环。"},
   {id:"2026-ss-m12-1", name:"Starship Flight 16（Starlink Group 31-3）", s:"2026-12-22", e:"2026-12-22", t:"05:13", rk:"Starship", rkKey:"starship", pl:"Starlink V3 ×24（Group 31-3）", satCount:24, site:"德州博卡奇卡·Starbase", op:"SpaceX", opKey:"spacex", cat:"verify", ty:"国外", st:"done", hl:1, src:"launchlib", llId:"starship-starlink-group-31-3-starship-flight-16", lock:["satCount"], note:"LL2 12-24 复核：Launch Successful，net=2026-12-21T21:13:57Z（北京 12-22 05:13），B23 超重型助推器 + S43 星舰飞船执行第 16 次综合飞行试验，部署 24 颗 Starlink V3 卫星；史上首次实现轨道级火箭一、二级均由发射塔机械臂捕获回收（助推器约 6.5 分钟回收，飞船在轨约 22.5 小时后着陆回收），系星舰 2026 年最后一飞。12-21 以 In Flight 线索留待审，本轮转 Success 闭环并回填 24 星。"},
 ];
 
