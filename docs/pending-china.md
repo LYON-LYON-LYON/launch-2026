@@ -1702,3 +1702,19 @@
   - 卫星数 satCount：`0`（API 正则抓取，务必核实）
   - 运营方 opKey：`intl`，分类 cat：`other`
   - LL 状态 Go → 建议 st=`plan`
+## 2026-12-24 人工核实结论
+
+| LL slug | 自动建议 | 官方/多源核实 | 处理 |
+|---|---|---|---|
+| `starship-starlink-group-31-3-starship-flight-16` | In Flight → Success，北京 12-22 05:13 | 星舰第 16 飞首次实现一二级双塔捕获回收，部署 24 颗 Starlink V3 | 自动同步新增 `2026-ss-m12-1`，本轮补 `satCount=24` 并 lock、`hl=1`、补 note 与大事记 |
+| `electron-loxd-loaded-loxsat-1` | Success，net=12-23T05:16Z（北京 13:16）；自动同步只改状态，t 仍 09:45 | NASA/Rocket Lab：LOXSAT 载荷集成于 Photon 平台送入约 450km LEO，验证低温推进剂在轨储存管理 | 校正 `2026-il-m12-7` 的 `t=13:16` 并补 note、大事记 |
+| `ariane-62-metop-sg-b1` | 12-23 Go → LL2 现为 2027-01-31 TBD | 2026 年内不再发射 | 移除 `2026-il-m12-5`（跨年度），R13 过期计划 warning 清零 |
+| `falcon-9-block-5-starlink-group-15-21` | Go，net 改至 12-24T19:47Z（北京 12-25 03:47） | 由 12-20 → 12-24 → 12-25 两度推迟 | 校正 `sx-m11-2` 日期与时刻，同步 `sx-m12-1` note |
+| `long-march-2c-unknown-payload` | Go，北京 12-24 22:25 | 中国任务，载荷未公布 | 只记待审，不自动入库 |
+| `long-march-4b-unknown-payload` | Go，北京 12-26 19:40 | 中国任务，载荷未公布 | 只记待审，不自动入库 |
+| `smart-dragon-3-geely-constellation-group-07` | Go，北京 12-27 08:50，海阳东方航天港 | 中国任务（吉利星座07组？）；与 12-21 观察项「12-27 捷龙三号 Unknown」为同批次 | 沿用自动待审，不自动入库 |
+| `electron-blacksky-gen-3-7` | Go，北京 12-26 20:45 | 国际定日计划 | 新增 `2026-il-m12-8`，待 Success 闭环 |
+
+**长征系列飞行号**：12-21 星网低轨32组第 688 飞；12-22~12-24 暂无新增长征发射官方通稿。
+
+**来源**：LL2 2.2.0 API（2026-12-24 复核）；新浪财经/快科技/科技媒体（星舰 16 飞双塔捕获）；NASA/Rocket Lab 12-23 消息（LOXSAT 1）。
