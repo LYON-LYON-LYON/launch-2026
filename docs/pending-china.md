@@ -1773,3 +1773,20 @@
   - 卫星数 satCount：`0`（API 正则抓取，务必核实）
   - 运营方 opKey：`intl`，分类 cat：`other`
   - LL 状态 Success → 建议 st=`done`
+## 2026-12-29 人工核实结论
+
+| LL slug | 自动建议 | 官方/多源核实 | 处理 |
+|---|---|---|---|
+| `long-march-4b-yaogan-56-04-to-09` | Success，北京 12-26 19:40，酒泉，satCount=0 | 新华社/航天科技集团/人民网：遥感五十六号04-09星一箭六星成功，五院抓总研制，用于科学试验、国土资源普查等；长征系列第 690 飞 | 人工入库 `m12-16`，satCount=6 并 lock，src=xinhua，llId 保留，大事记 +1 |
+| `smart-dragon-3-geely-constellation-group-07` | Success，北京 12-27 08:51，海阳东方航天港 | 央广网/新华社/东方航天港：捷龙三号遥十四一箭十二星海上发射成功，时空道宇研制；吉利星座一期 72 星全部部署完成 | 人工入库 `m12-17`，satCount=12 并 lock、opKey=starcdo，llId 保留，大事记 +1 |
+| `falcon-9-block-5-starlink-group-15-21` | Success，net=12-26T22:28:02Z（北京 12-27 06:28:02）；自动同步只改状态未改时刻 | 范登堡 SLC-4E，27 颗 v2 mini | 校正 `sx-m11-2` 的 `t=06:28` 并补五度推迟沿革 |
+| `electron-the-fast-and-the-curious-blacksky-gen-3-7` | Success，net=12-27T13:56Z（北京 21:56）；自动同步只改状态未改时刻 | 玛西亚半岛 LC-1A，第 7 颗 BlackSky Gen-3 | 校正 `2026-il-m12-8` 的 `t=21:56`，llId 由旧占位 `electron-blacksky-gen-3-7` 更新为新 slug |
+| `soyuz-21bfregat-kosmos-2626-eks-7tundra-7` | Success，北京 12-26 11:06，普列谢茨克 | LL2 注明载荷身份与时刻系据轨道推定，倾向 EKS 7 / Tundra 7 | 新增 `2026-il-m12-9`，按推测口径记录、星数 0 |
+| `vega-c-iride-1` | Success，北京 12-28 17:44，库鲁 ELA-1 | VV31，IRIDE 星座首批 6 颗 Nimbus SAR 卫星入约 550km 轨道 | 新增 `2026-il-m12-10`，satCount=6 并 lock；补 `ROCKETS.vegac` 与 glossary 映射 |
+| `falcon-9-block-5-ussf-494` | Go，北京 12-30 09:20，范登堡 | 美国太空军保密任务，Starshield / SDN Backbone | 新增 `2026-il-m12-11` 计划条目，待 Success 闭环 |
+
+**长征系列飞行号**：12-24 遥感五十一号01-03星第 689 飞 → 12-26 遥感五十六号04-09星第 **690** 飞。12-27 捷龙三号遥十四属捷龙序列（第 13 飞），不计入长征序列。
+
+**待跟踪（仅待审不入库）**：维基 NOTAM 线索「12-29~31 05:00 长十二遥14 星网低轨33A-I（海南商发）」未见 LL2 与官方定档；千帆年底 324 星目标、朱雀二号E遥8 千帆极轨18A-J、力箭一号遥19 8星仍待官方窗口。
+
+**来源**：新华社 http://www.xinhuanet.com/20261226/32dd4e87127b46b9982b70253b3b0746/c.html ；人民网 http://finance.people.com.cn/n1/2026/1227/c1004-40858525.html ；央广网/东方航天港（12-27 吉利星座07组）；LL2 2.2.0 API（2026-12-29 复核）。

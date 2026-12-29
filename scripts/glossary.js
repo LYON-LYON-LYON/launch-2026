@@ -50,6 +50,8 @@ const ROCKET_KEY = {
   "vulcan": "vulcan",
   "vulcan centaur": "vulcan",
   "vulcan vc2l": "vulcan",
+  "vega c": "vegac",
+  "vega-c": "vegac",
   "ariane 6": "ariane6",
   "ariane 62": "ariane6",
   "ariane 64": "ariane6",

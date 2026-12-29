@@ -99,7 +99,7 @@ const VENDORS = {
       hq: "法国· Evry",
       site: "库鲁（法属圭亚那）",
       intro: "全球首家商业发射服务商，阿丽亚娜系列曾统治商业GTO市场。阿丽亚娜6为现役主力，与SpaceX价格竞争中转型。",
-      models: ["ariane6"]
+      models: ["ariane6","vegac"]
     },
     "roscosmos": {
       name: "俄罗斯航天局",
@@ -301,6 +301,7 @@ const ROCKETS = {
   "atlasV":   {name:"Atlas V",        vendor:"ULA(联合发射联盟)",         type:"液体", fuel:"液氧煤油+固体", leo:"LEO·18.8t", note:"传统中型"},
   "vulcan":   {name:"Vulcan Centaur", vendor:"ULA(联合发射联盟)",         type:"液体", fuel:"液氧甲烷", leo:"LEO·27.2t", note:"替代Atlas V"},
   "ariane6":  {name:"Ariane 6",       vendor:"欧洲航天局·ArianeSpace",     type:"液体", fuel:"液氧液氢+固体", leo:"LEO·21.6t", note:"欧洲新型"},
+  "vegac":    {name:"Vega-C",        vendor:"欧洲航天局·ArianeSpace",     type:"固体", fuel:"固体+液体上面级", leo:"LEO·2.3t", note:"欧洲中型固体火箭"},
   "soyuz":    {name:"Soyuz-2",        vendor:"俄罗斯航天局·Progress",      type:"液体", fuel:"液氧煤油", leo:"LEO·8.2t", note:"联盟系列"},
   "proton":   {name:"Proton-M",       vendor:"俄罗斯航天局·赫鲁尼切夫",    type:"液体", fuel:"常温推进剂", geo:"GTO·6.9t", note:"重型"},
   "h3":       {name:"H3",             vendor:"日本JAXA·三菱重工",          type:"液体", fuel:"液氧液氢", leo:"LEO·6.5t", note:"日本新型"},
